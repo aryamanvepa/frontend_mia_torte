@@ -45,7 +45,12 @@ function githubPages(): Plugin {
 export default defineConfig({
   // BASE_PATH is "/<repo-name>/" on GitHub Pages (set by the deploy workflow); "/" locally.
   base: process.env.BASE_PATH || '/',
+  // Replace the playground flag at build time, so live builds drop playground-only code and samples entirely.
+  // (import.meta.env.VITE_PLAYGROUND for the content samples; __PLAYGROUND__ for the design panel's guards.)
+  define: {
+    'import.meta.env.VITE_PLAYGROUND': JSON.stringify(process.env.VITE_PLAYGROUND ?? ''),
+    __PLAYGROUND__: JSON.stringify(PLAYGROUND),
+  },
   plugins: [react(), githubPages(), ...(PLAYGROUND ? [playground()] : [])],
-  define: { __PLAYGROUND__: JSON.stringify(PLAYGROUND) },
   build: { target: 'es2020', cssCodeSplit: true },
 });

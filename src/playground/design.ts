@@ -86,6 +86,8 @@ export const KEYS = Object.keys(PRODUCTION) as (keyof Design)[];
 export interface FontChoice {
   label: string;
   stack: string;
+  /** Font for the large headings (--display); defaults to `stack`. */
+  display?: string;
   /** Google Fonts css2 "family=" value, loaded in the playground only; absent = self-hosted today. */
   google?: string;
   /** The @fontsource package that self-hosts it in production (scripts/apply-design.mjs prints the steps). */
@@ -95,13 +97,18 @@ const SERIF_FALLBACK = "'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
 const SANS_FALLBACK = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 const SCRIPT_FALLBACK = "'Snell Roundhand', 'Apple Chancery', cursive";
 export const HEADING_FONTS: Record<string, FontChoice> = {
-  fraunces: { label: 'Fraunces (today)', stack: `'Fraunces Variable', ${SERIF_FALLBACK}` },
+  // Today: Libre Caslon Display for large headings, Libre Caslon Text for smaller ones (self-hosted, src/main.tsx).
+  'libre-caslon': {
+    label: 'Libre Caslon (today)',
+    stack: "'Libre Caslon Text', 'Caslon Text Fallback', Georgia, serif",
+    display: "'Libre Caslon Display', 'Caslon Display Fallback', 'Libre Caslon Text', Georgia, serif",
+  },
+  fraunces: { label: 'Fraunces (until 28 Nov)', stack: `'Fraunces Variable', 'Fraunces', ${SERIF_FALLBACK}`, google: 'Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700', pkg: '@fontsource-variable/fraunces' },
   cormorant: { label: 'Cormorant Garamond', stack: `'Cormorant Garamond Variable', 'Cormorant Garamond', ${SERIF_FALLBACK}`, google: 'Cormorant+Garamond:ital,wght@0,300..700;1,300..700', pkg: '@fontsource-variable/cormorant-garamond' },
   playfair: { label: 'Playfair Display', stack: `'Playfair Display Variable', 'Playfair Display', ${SERIF_FALLBACK}`, google: 'Playfair+Display:ital,wght@0,400..900;1,400..900', pkg: '@fontsource-variable/playfair-display' },
   'dm-serif': { label: 'DM Serif Display', stack: `'DM Serif Display', ${SERIF_FALLBACK}`, google: 'DM+Serif+Display:ital@0;1', pkg: '@fontsource/dm-serif-display' },
   'young-serif': { label: 'Young Serif', stack: `'Young Serif', ${SERIF_FALLBACK}`, google: 'Young+Serif', pkg: '@fontsource/young-serif' },
   lora: { label: 'Lora', stack: `'Lora Variable', 'Lora', ${SERIF_FALLBACK}`, google: 'Lora:ital,wght@0,400..700;1,400..700', pkg: '@fontsource-variable/lora' },
-  caslon: { label: 'Libre Caslon Text', stack: `'Libre Caslon Text', ${SERIF_FALLBACK}`, google: 'Libre+Caslon+Text:ital,wght@0,400;0,700;1,400', pkg: '@fontsource/libre-caslon-text' },
   gloock: { label: 'Gloock', stack: `'Gloock', ${SERIF_FALLBACK}`, google: 'Gloock', pkg: '@fontsource/gloock' },
   // Script faces (headings only: too ornate for body text)
   parisienne: { label: 'Parisienne (script)', stack: `'Parisienne', ${SCRIPT_FALLBACK}`, google: 'Parisienne', pkg: '@fontsource/parisienne' },
@@ -189,7 +196,9 @@ export function designToVars(d: Design): Record<string, string> {
   const v: Record<string, string> = {};
 
   // 1–2. Type
-  v['--serif'] = (HEADING_FONTS[d.headingFont] ?? HEADING_FONTS.fraunces).stack;
+  const heading = HEADING_FONTS[d.headingFont] ?? HEADING_FONTS['libre-caslon'];
+  v['--serif'] = heading.stack;
+  v['--display'] = heading.display ?? heading.stack;
   v['--sans'] = (BODY_FONTS[d.bodyFont] ?? BODY_FONTS['dm-sans']).stack;
   v['--lv-base'] = num(d.baseSize / 16);
   const r = d.headingRatio;
@@ -206,6 +215,10 @@ export function designToVars(d: Design): Record<string, string> {
   // 3. Pictures
   v['--lv-pic-radius'] = px(d.picRadius);
   v['--lv-pic-radius-top'] = d.picFrame === 'arch' ? '999px' : px(d.picRadius);
+  // Craving tiles are 16px today while other photos are 4px; once the radius is changed, they follow it.
+  const tile = d.picRadius === 4 ? '16px' : px(d.picRadius);
+  v['--lv-tile-radius'] = tile;
+  v['--lv-tile-radius-top'] = d.picFrame === 'arch' ? '999px' : tile;
   v['--lv-pic-border'] = d.picBorderWidth > 0 ? `${px(d.picBorderWidth)} solid ${d.picBorderColor}` : '0 none';
   const shadow = d.picShadow === 'today' ? 'none' : SHADOWS[d.picShadow];
   v['--lv-pic-shadow'] = shadow;

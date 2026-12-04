@@ -11,7 +11,8 @@
    ===================================================================== */
 /* design-tokens:start */
 html:root {
-  --serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --serif: 'Libre Caslon Text', 'Caslon Text Fallback', Georgia, serif;
+  --display: 'Libre Caslon Display', 'Caslon Display Fallback', 'Libre Caslon Text', Georgia, serif;
   --sans: 'DM Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --lv-base: 1;
   --lv-h1: 1;
@@ -21,10 +22,12 @@ html:root {
   --lv-small: 1;
   --lv-price: 1;
   --lv-lh: 1;
-  --lv-h-track: -0.015em;
-  --lv-h-weight: 360;
+  --lv-h-track: -0.01em;
+  --lv-h-weight: 400;
   --lv-pic-radius: 4px;
   --lv-pic-radius-top: 4px;
+  --lv-tile-radius: 16px;
+  --lv-tile-radius-top: 16px;
   --lv-pic-border: 0 none;
   --lv-pic-shadow: none;
   --lv-pic-shadow-collage: 0 18px 40px -24px rgba(110, 70, 20, 0.45);
@@ -94,7 +97,9 @@ html { font-size: calc(100% * var(--lv-base)); }
 body { font-size: calc(1rem * var(--lv-body)); line-height: calc(1.6 * var(--lv-lh)); }
 
 .display { font-weight: var(--lv-h-weight); letter-spacing: var(--lv-h-track); }
-.display em { font-weight: calc(var(--lv-h-weight) - 30); }
+.display em { font-weight: var(--lv-h-weight); }
+/* small headings use the text cut (--serif) with no tracking today */
+.display--sm, .display.display--sm { letter-spacing: calc(var(--lv-h-track) + 0.01em); }
 .display--lg { font-size: calc(clamp(2.3rem, 5vw, 4rem) * var(--lv-h1)); }
 .display--md { font-size: calc(clamp(1.85rem, 3.4vw, 2.9rem) * var(--lv-h2)); }
 .display--sm { font-size: calc(clamp(1.45rem, 2.4vw, 1.95rem) * var(--lv-h3)); }
@@ -102,8 +107,8 @@ body { font-size: calc(1rem * var(--lv-body)); line-height: calc(1.6 * var(--lv-
 .ns-hero__title { font-size: calc(clamp(2.7rem, 7vw, 6.2rem) * var(--lv-h1)); }
 .store-hero__title { font-size: calc(clamp(2.3rem, 5.6vw, 4.6rem) * var(--lv-h1)); }
 .home-hero__title { font-size: calc(clamp(2.1rem, 4.6vw, 3.9rem) * var(--lv-h1)); }
-.snack-feature__title { font-size: calc(clamp(2.2rem, 5.2vw, 4.2rem) * var(--lv-h1)); letter-spacing: calc(var(--lv-h-track) - 0.005em); }
-.card__title { font-size: calc(clamp(1.08rem, 1.6vw, 1.32rem) * var(--lv-h3)); letter-spacing: calc(var(--lv-h-track) + 0.01em); }
+.snack-feature__title { font-size: calc(clamp(2.2rem, 5.2vw, 4.2rem) * var(--lv-h1)); letter-spacing: var(--lv-h-track); }
+.card__title { font-size: calc(clamp(1.08rem, 1.6vw, 1.32rem) * var(--lv-h3)); letter-spacing: calc(var(--lv-h-track) + 0.005em); }
 
 /* body copy: size follows "body", line height keeps each style's proportion, line length follows "measure" */
 .lede { font-size: calc(clamp(1.02rem, 1.3vw, 1.14rem) * var(--lv-body)); line-height: calc(1.7 * var(--lv-lh)); max-width: calc(38em * var(--lv-measure)); }
@@ -114,7 +119,7 @@ body { font-size: calc(1rem * var(--lv-body)); line-height: calc(1.6 * var(--lv-
 .info__section p { max-width: calc(40em * var(--lv-measure)); }
 .info--story .info__section p { font-size: calc(1.05rem * var(--lv-body)); line-height: calc(1.8 * var(--lv-lh)); }
 .shop__group-head p { font-size: calc(1rem * var(--lv-body)); line-height: calc(1.5 * var(--lv-lh)); }
-.home-hero__text { font-size: calc(clamp(1rem, 1.4vw, 1.15rem) * var(--lv-body)); line-height: calc(1.5 * var(--lv-lh)); color: var(--cocoa); }
+.home-hero__text { font-size: calc(clamp(1rem, 1.4vw, 1.15rem) * var(--lv-body)); line-height: calc(1.5 * var(--lv-lh)); }
 .snack-feature .lede { max-width: calc(46ch * var(--lv-measure)); }
 @media (max-width: 520px) { .card__summary { font-size: calc(0.82rem * var(--lv-body)); } }
 
@@ -156,6 +161,8 @@ body { font-size: calc(1rem * var(--lv-body)); line-height: calc(1.6 * var(--lv-
   box-shadow: var(--lv-pic-shadow);
 }
 .gifting__collage .img { box-shadow: var(--lv-pic-shadow-collage); }
+/* craving tiles are rounder today (16px) */
+.cat__link { border-radius: var(--lv-tile-radius-top) var(--lv-tile-radius-top) var(--lv-tile-radius) var(--lv-tile-radius); }
 /* thin line: a hairline inside the picture (never replaces a keyboard focus ring) */
 :is(.card__media, .cat__link, .snack-feature__media, .coll-head__media, .bespoke__media,
 .info__hero .img, .hamper-gallery .img, .gifting__media .img, .gifting__collage .img, .founder__photo .img):not(:focus-visible) {
@@ -207,6 +214,11 @@ body { font-size: calc(1rem * var(--lv-body)); line-height: calc(1.6 * var(--lv-
 .page-head { padding-top: calc(clamp(40px, 7vw, 96px) * var(--lv-space)); padding-bottom: calc(clamp(24px, 3vw, 40px) * var(--lv-space)); }
 .coll-head { padding-top: calc(clamp(28px, 5vw, 64px) * var(--lv-space)); padding-bottom: calc(clamp(24px, 3vw, 40px) * var(--lv-space)); gap: calc(28px * var(--lv-space)); }
 @media (min-width: 900px) { .coll-head--media { gap: calc(clamp(40px, 6vw, 96px) * var(--lv-space)); } }
+/* collection pages with a colour band: the band's padding (and the photo's bleed) follow density */
+.coll-head--media {
+  --ch-pt: calc(clamp(28px, 5vw, 64px) * var(--lv-space)); --ch-pb: calc(clamp(32px, 4vw, 56px) * var(--lv-space));
+  padding-top: var(--ch-pt); padding-bottom: var(--ch-pb);
+}
 .shop__results { padding-top: calc(24px * var(--lv-space)); padding-bottom: calc(clamp(64px, 9vw, 120px) * var(--lv-space)); }
 .card__body { padding-top: calc(14px * var(--lv-space)); }
 
