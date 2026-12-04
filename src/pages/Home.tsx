@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/layout';
 import { HeroPhoto, Icon, Img, Reveal } from '../components/ui';
+import { bandFor } from '../content/images';
 import { storeCategories, storeHome } from '../content/store';
 import { publishedTestimonials, sampleTestimonials } from '../content/testimonials';
 import { social } from '../content/site';
@@ -34,7 +35,7 @@ export function StoreHome() {
   return (
     <>
       {/* 1 · Hero: the photo across the top half of the screen, the message in a frosted cream box */}
-      <section className="home-hero" aria-labelledby="home-hero-h">
+      <section className="home-hero" aria-labelledby="home-hero-h" style={{ '--band': bandFor('mt-cookie-box-1') } as CSSProperties}>
         <HeroPhoto id="mt-cookie-box-1" className="home-hero__img" />
         <div className="wrap home-hero__inner">
           <div className="home-hero__box hero__in">
@@ -52,7 +53,16 @@ export function StoreHome() {
         </div>
       </section>
 
-      {/* 2 · Collections, each with its own Shop now */}
+      {/* 2 · Bestsellers, straight after the hero so the top 10 are seen in the first seconds */}
+      <section className="section section--tight wrap" aria-labelledby="best-h">
+        <Reveal className="section__head">
+          <h2 id="best-h" className="display display--md">{storeHome.bestsellersTitle}</h2>
+          <Link to={paths.bestsellers()} className="arrow-link">See all bestsellers <Icon name="arrow" size={18} /></Link>
+        </Reveal>
+        <ScrollRow items={best} label="Bestsellers" />
+      </section>
+
+      {/* 3 · Collections, each with its own Shop now */}
       <section className="section section--tight wrap" aria-labelledby="collections-h">
         <Reveal className="section__head"><h2 id="collections-h" className="display display--md">{storeHome.cravingTitle}</h2></Reveal>
         <ul className="cats cats--4 cats--cta">
@@ -69,15 +79,6 @@ export function StoreHome() {
             </Reveal>
           ))}
         </ul>
-      </section>
-
-      {/* 3 · Bestsellers: Torte Living's curated order, in a row that scrolls */}
-      <section className="section section--tight wrap" aria-labelledby="best-h">
-        <Reveal className="section__head">
-          <h2 id="best-h" className="display display--md">{storeHome.bestsellersTitle}</h2>
-          <Link to={paths.bestsellers()} className="arrow-link">See all bestsellers <Icon name="arrow" size={18} /></Link>
-        </Reveal>
-        <ScrollRow items={best} label="Bestsellers" />
       </section>
 
       {/* 4 · Testimonials, right after the bestsellers: social proof just before the decision.
@@ -140,7 +141,7 @@ function ScrollRow({ items, label }: { items: ReturnType<typeof bestsellers>; la
       </button>
       {/* Focusable so arrow keys scroll it; each card's links are reachable with Tab as usual. */}
       <ul ref={ref} className="rail rail--scroll" aria-label={label} tabIndex={0} onScroll={update}>
-        {items.map((i) => <li key={i.code}><ProductCard code={i.code} /></li>)}
+        {items.map((i, n) => <li key={i.code}><ProductCard code={i.code} priority={n < 4} /></li>)}
       </ul>
       <button type="button" className="scrollrow__btn scrollrow__btn--next" onClick={() => page(1)} disabled={edge.end} aria-label={`Next ${label.toLowerCase()}`}>
         <Icon name="arrow" size={20} />

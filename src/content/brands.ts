@@ -79,7 +79,7 @@ export const miaTorte: Brand = {
       slug: 'savoury-snacks',
       title: 'Savoury Snacks',
       categories: ['Snacks', 'Savouries', 'Namkeen'],
-      image: 'category-snacks',
+      image: 'mt-trail-mix-1',
       intro: 'For the tea hour, the long drive and the desk drawer: peri peri chips and trail mix, a pudina millet crunch, and salted and masala bean mixes.',
       comingSoon: 'Our savoury snacks are on their way from the kitchen.',
     },

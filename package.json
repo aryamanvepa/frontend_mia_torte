@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "images": "node scripts/optimise-images.mjs",
+    "images": "node scripts/optimise-images.mjs && node scripts/edge-colours.mjs",
     "check": "node scripts/check-build.mjs"
   },
   "dependencies": {

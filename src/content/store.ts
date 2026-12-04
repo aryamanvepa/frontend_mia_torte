@@ -38,6 +38,8 @@ export interface StoreCategory {
   sections?: Subcategory[];
   /** Photos shown on the page when it has no products yet (e.g. gifting). Never products, never prices. */
   gallery?: string[];
+  /** Page band colour, when it should not come from the photo (Nutri Sampoorn's palette). Light bands get dark text. */
+  band?: string;
 }
 
 export interface Subcategory {
@@ -94,7 +96,9 @@ export const storeCategories: StoreCategory[] = [
     craving: 'Snack Better',
     kind: 'sensory',
     intro: 'Millet crunches, roasted mixes, nuts, chips and millets & nuts muesli with real flavour. Better snacking. Nothing missing on taste.',
-    image: 'category-snacks',
+    image: 'mt-masala-bean-1',
+    // A light linen taken from the photo's own backdrop: bright and clean, never muddy (client note 11).
+    band: '#e3cfbd',
     categories: ['Snacks', 'Savouries', 'Namkeen', 'Nuts & seeds', 'Nuts', 'Seeds', 'Muesli', 'Granola'],
     sections: [
       {
@@ -122,16 +126,18 @@ export const storeCategories: StoreCategory[] = [
     craving: 'Eat Well Every Day',
     kind: 'considered',
     eyebrow: 'Everyday Nourishment',
+    band: '#77979c',
     tagline: nsTaglines[0],
     intro: 'Superseed atta blends, single grain flours and instant dosa mixes from Nutri Sampoorn, for the meals you make every day.',
-    image: 'ns-seeds-spoons',
+    // The same photo with its backdrop re-coloured to the band's blue (scripts/tint-backdrop.mjs), so the two are one surface.
+    image: 'ns-seeds-spoons-teal',
     categories: ['Atta & flours', 'Atta', 'Flours', 'Grain blends', 'Dosa & batter mixes', 'Dosa mixes', 'Breakfast mixes', 'Breakfast', 'Chutney powders', 'Podis', 'Pantry'],
     sections: [
       {
         id: 'superseed-atta-blends',
         title: 'Superseed Atta Blends',
         text: 'Of the 12 ingredients, 6 are superseeds, adding extra nutritional value to your daily roti.',
-        image: 'ns-seeds-spoons',
+        image: 'ns-seeds-spoons-teal',
         description: 'Nutri Sampoorn superseed atta blends, multigrain and gluten free: of the 12 ingredients, 6 are superseeds. For your daily roti.',
         products: ['Multigrain Superseed Atta (MGA)', 'Gluten Free Superseed Atta'],
       },
@@ -156,7 +162,7 @@ export const storeCategories: StoreCategory[] = [
   },
   {
     slug: 'gifting-discovery',
-    title: 'Gifting & Discovery',
+    title: 'Gifting',
     craving: 'Discover & Gift',
     kind: 'sensory',
     intro: 'Festive hampers and gift boxes of our treats, snacks and pantry favourites, wrapped in gold for the season.',

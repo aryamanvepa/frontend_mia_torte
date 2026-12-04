@@ -1712,3 +1712,165 @@ h1, h2, h3 { font-weight: 400; }
   .hero-photo__img { -webkit-mask-image: none; mask-image: none; width: 100%; }
   .hero-photo__fill { display: none; }
 }
+
+/* Hero, wide screens (2026-12-04): solid dark brown on the left that fades slowly into the photo on the
+   right, and a 45% dark glass box with cream text (cream on this box measures well above WCAG AA). */
+@media (min-width: 900px) {
+  .hero-photo { background: #2b1a11; }
+  .hero-photo__fill { display: none; }
+  .hero-photo__img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .25) 14%, rgba(0, 0, 0, .7) 30%, #000 48%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .25) 14%, rgba(0, 0, 0, .7) 30%, #000 48%);
+  }
+  .home-hero__box { background: rgba(36, 21, 14, .45); color: var(--cream); border: 1px solid rgba(246, 239, 229, .16); box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .6); }
+  .home-hero__title { color: #fbf7f1; }
+  .home-hero__text { color: #f1e6d6; }
+  .home-hero__trust { color: #e3d3bd; }
+  .home-hero__box .btn--line { border-color: rgba(246, 239, 229, .7); color: #fbf7f1; }
+  .home-hero__box .btn--line:hover { background: #fbf7f1; color: var(--espresso); border-color: #fbf7f1; }
+  .home-hero--sub .crumbs, .home-hero--sub .crumbs a { color: #e3d3bd; }
+  .home-hero--sub .crumbs [aria-current] { color: #fbf7f1; }
+  .home-hero__box :focus-visible { outline-color: var(--gold-soft); }
+}
+
+/* Collection pages with a photo (2026-12-04): the whole top band in dark brown, text in white/cream,
+   the photo where it was. The band runs edge to edge without extra markup. */
+.coll-head--media { position: relative; z-index: 0; color: #fbf7f1; background: #2b1a11; box-shadow: 0 0 0 100vmax #2b1a11; clip-path: inset(0 -100vmax); padding-bottom: clamp(32px, 4vw, 56px); margin-bottom: clamp(20px, 3vw, 36px); }
+.coll-head--media .display, .coll-head--media h1 { color: #fbf7f1; }
+.coll-head--media .lede { color: #e9dccb; }
+.coll-head--media .eyebrow { color: var(--gold-soft); }
+.coll-head--media .coll-head__tagline { color: #f1e1bf; }
+.coll-head--media .crumbs, .coll-head--media .crumbs a { color: #d9c7b0; }
+.coll-head--media .crumbs a:hover { color: #fbf7f1; }
+.coll-head--media .coll-head__jump a { background: transparent; color: #fbf7f1; border-color: rgba(246, 239, 229, .5); }
+.coll-head--media .coll-head__jump a:hover { background: #fbf7f1; color: #2b1a11; border-color: #fbf7f1; }
+.coll-head--media :focus-visible { outline-color: var(--gold-soft); }
+
+/* Nutri Sampoorn collection page: its own palette (#455557 slate, #7B8661 olive, #E0C9BC blush,
+   #908171 taupe, #77979C blue-teal). The blue-teal band merges into the spoons photo. */
+.coll-head--everyday-nourishment.coll-head--media { background: #77979c; box-shadow: 0 0 0 100vmax #77979c; color: #1c2627; }
+.coll-head--everyday-nourishment.coll-head--media .display { color: #fbf7f1; }   /* large heading: 3.1:1, AA for large text */
+.coll-head--everyday-nourishment.coll-head--media .lede,
+.coll-head--everyday-nourishment.coll-head--media .coll-head__tagline,
+.coll-head--everyday-nourishment.coll-head--media .eyebrow,
+.coll-head--everyday-nourishment.coll-head--media .crumbs,
+.coll-head--everyday-nourishment.coll-head--media .crumbs a { color: #1c2627; }   /* 5:1 on the band */
+.coll-head--everyday-nourishment.coll-head--media .coll-head__jump a { background: #e0c9bc; border-color: #e0c9bc; color: #2b3536; }
+.coll-head--everyday-nourishment.coll-head--media .coll-head__jump a:hover { background: #7b8661; border-color: #7b8661; color: #fbf7f1; }
+.coll-head--everyday-nourishment .coll-head__media { border-radius: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%); mask-image: linear-gradient(to right, transparent 0%, #000 30%); }
+@media (max-width: 899px) {
+  .coll-head--everyday-nourishment .coll-head__media { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%); }
+}
+
+/* Shop by craving: softer, rounder corners on the tiles */
+.cat__link { border-radius: 16px; }
+.cats--cta .cat__cta { border-radius: var(--pill); }
+
+/* Better Snacking page: a fresh deep herb green instead of brown (brown read as muddy here) */
+.coll-head--better-snacking.coll-head--media { background: #2f4a33; box-shadow: 0 0 0 100vmax #2f4a33; }
+
+/* ================================================================ 2026-12-04 b: photos flow into their colour band
+   Each band is a deep shade of its own photo's edge colour (--band, set per page from images.generated.json),
+   the photo runs to the edges with no frame, and it dissolves into the band along a long eased curve. */
+:root {
+  /* An eased fade (slow start, slow finish) instead of a straight line, so no edge is visible. */
+  --flow-fade: linear-gradient(to right, transparent 0%, rgba(0,0,0,.03) 8%, rgba(0,0,0,.1) 16%, rgba(0,0,0,.22) 24%, rgba(0,0,0,.38) 32%,
+    rgba(0,0,0,.56) 40%, rgba(0,0,0,.73) 48%, rgba(0,0,0,.87) 56%, rgba(0,0,0,.96) 64%, #000 72%);
+  --flow-fade-top: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.06) 10%, rgba(0,0,0,.22) 22%, rgba(0,0,0,.48) 36%, rgba(0,0,0,.76) 50%, rgba(0,0,0,.94) 62%, #000 72%);
+}
+/* Home and subcategory heroes */
+.hero-photo { background: var(--band, #2b1a11); }
+@media (min-width: 900px) {
+  .hero-photo { --photo-w: min(100%, calc(var(--hero-h) * var(--hero-ar) * 1.25)); }
+  .hero-photo__img { -webkit-mask-image: var(--flow-fade); mask-image: var(--flow-fade); }
+  .hero-photo__img img { object-position: 70% 50%; }
+  .home-hero__box { background: color-mix(in srgb, var(--band, #2b1a11) 55%, rgba(0, 0, 0, .45)); background: rgba(20, 12, 8, .45); }
+}
+
+/* Collection pages: the band takes the photo's colour; the photo fills the band's right side, edge to edge */
+.coll-head--media { --ch-pt: clamp(28px, 5vw, 64px); --ch-pb: clamp(32px, 4vw, 56px); background: var(--band); box-shadow: 0 0 0 100vmax var(--band); padding-top: var(--ch-pt); padding-bottom: var(--ch-pb); }
+.coll-head--better-snacking.coll-head--media, .coll-head--everyday-nourishment.coll-head--media { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); }
+.coll-head--media .coll-head__media { border-radius: 0; box-shadow: none; }
+@media (min-width: 900px) {
+  .coll-head--media { align-items: stretch; }
+  .coll-head--media .coll-head__text { align-self: center; position: relative; z-index: 1; }
+  .coll-head--media .coll-head__media {
+    aspect-ratio: auto; max-height: none; min-height: clamp(340px, 42svh, 480px);
+    margin-top: calc(-1 * var(--ch-pt)); margin-bottom: calc(-1 * var(--ch-pb));
+    margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--max)) / 2)));
+    margin-left: clamp(-140px, -8vw, -60px);
+    -webkit-mask-image: var(--flow-fade); mask-image: var(--flow-fade);
+  }
+}
+@media (max-width: 899px) {
+  .coll-head--media .coll-head__media {
+    margin-inline: calc(-1 * var(--gutter)); margin-bottom: calc(-1 * var(--ch-pb)); max-height: none; aspect-ratio: 4 / 3;
+    -webkit-mask-image: var(--flow-fade-top); mask-image: var(--flow-fade-top);
+  }
+}
+.coll-head--everyday-nourishment .coll-head__media { -webkit-mask-image: var(--flow-fade); mask-image: var(--flow-fade); }
+@media (max-width: 899px) { .coll-head--everyday-nourishment .coll-head__media { -webkit-mask-image: var(--flow-fade-top); mask-image: var(--flow-fade-top); } }
+html { overflow-x: clip; }
+@media (min-width: 900px) {
+  .coll-head--media .coll-head__media { min-height: 0; height: clamp(380px, 50svh, 540px); }
+  .coll-head--media .coll-head__media .img { height: 100%; }
+  .coll-head--media .coll-head__media img { object-fit: cover; object-position: 60% 50%; }
+}
+
+/* ================================================================ 2026-12-04 c: Nutri Sampoorn and Better Snacking tops
+   Nutri Sampoorn: the photo's backdrop is now exactly the band's #77979c, so the whole photo is shown (no crop)
+   at the right and only its left edge needs a short, soft fade. */
+@media (min-width: 900px) {
+  .coll-head--everyday-nourishment .coll-head__media { display: flex; justify-content: flex-end; -webkit-mask-image: none; mask-image: none; }
+  .coll-head--everyday-nourishment .coll-head__media .img { width: auto; height: 100%; aspect-ratio: 1 / 1; background-size: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 10%, rgba(0,0,0,.8) 22%, #000 32%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 10%, rgba(0,0,0,.8) 22%, #000 32%); }
+  .coll-head--everyday-nourishment .coll-head__media img { object-fit: cover; object-position: 50% 46%; }
+}
+/* Better Snacking: a light linen band from the photo's own backdrop, with dark text. Bright and clean, not muddy. */
+.coll-head--better-snacking.coll-head--media { color: #4a3426; }
+.coll-head--better-snacking.coll-head--media .display, .coll-head--better-snacking.coll-head--media h1 { color: #2b1a11; }
+.coll-head--better-snacking.coll-head--media .lede { color: #4a3426; }
+.coll-head--better-snacking.coll-head--media .eyebrow,
+.coll-head--better-snacking.coll-head--media .coll-head__tagline { color: #7a3f22; }
+.coll-head--better-snacking.coll-head--media .crumbs, .coll-head--better-snacking.coll-head--media .crumbs a { color: #5e4636; }
+.coll-head--better-snacking.coll-head--media .crumbs a:hover { color: #2b1a11; }
+.coll-head--better-snacking.coll-head--media .coll-head__jump a { background: rgba(255, 250, 244, .55); color: #2b1a11; border-color: rgba(43, 26, 17, .3); }
+.coll-head--better-snacking.coll-head--media .coll-head__jump a:hover { background: #2b1a11; color: #fbf7f1; border-color: #2b1a11; }
+.coll-head--better-snacking.coll-head--media :focus-visible { outline-color: #2b1a11; }
+
+/* ================================================================ 2026-12-04 d: show these two photos whole (no cropping)
+   The spoon tips and the jar lid must stay in view: the box takes the photo's own shape, so nothing is cut,
+   and only a short soft edge joins the photo to the band. */
+.coll-head--everyday-nourishment { --ph-ar: 4 / 5; }
+.coll-head--better-snacking { --ph-ar: 1086 / 1448; }
+@media (min-width: 900px) {
+  .coll-head--everyday-nourishment .coll-head__media,
+  .coll-head--better-snacking .coll-head__media { display: flex; justify-content: flex-end; -webkit-mask-image: none; mask-image: none; }
+  .coll-head--everyday-nourishment .coll-head__media .img,
+  .coll-head--better-snacking .coll-head__media .img { width: auto; height: 100%; aspect-ratio: var(--ph-ar); background-size: cover; }
+  .coll-head--everyday-nourishment .coll-head__media img,
+  .coll-head--better-snacking .coll-head__media img { object-fit: cover; object-position: 50% 50%; }
+  .coll-head--better-snacking .coll-head__media .img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.75) 11%, #000 17%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.75) 11%, #000 17%); }
+}
+@media (max-width: 899px) {
+  .coll-head--everyday-nourishment .coll-head__media,
+  .coll-head--better-snacking .coll-head__media { aspect-ratio: var(--ph-ar); }
+  .coll-head--everyday-nourishment .coll-head__media img,
+  .coll-head--better-snacking .coll-head__media img { object-fit: cover; object-position: 50% 50%; }
+  .coll-head--everyday-nourishment .coll-head__media {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 4%, #000 9%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.6) 4%, #000 9%); }
+  .coll-head--better-snacking .coll-head__media {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 5%, #000 12%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 5%, #000 12%); }
+}
+@media (min-width: 900px) {
+  /* A taller band on these two pages so the whole photo is shown at a generous size */
+  .coll-head--everyday-nourishment .coll-head__media,
+  .coll-head--better-snacking .coll-head__media { height: clamp(420px, 60svh, 600px); }
+  .coll-head--better-snacking .coll-head__media .img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 6%, rgba(0,0,0,.4) 13%, rgba(0,0,0,.75) 21%, #000 30%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 6%, rgba(0,0,0,.4) 13%, rgba(0,0,0,.75) 21%, #000 30%); }
+}

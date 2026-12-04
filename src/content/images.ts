@@ -57,6 +57,7 @@ export const images: Record<string, ImageInfo> = {
   'mt-seasonal-tarts': { alt: 'Small fruit tarts with berries, kiwi and glazed fruit on a dark surface', credit: unsplash('Caramel', 'caramel_works', 'K8z5FJUay74') },
   'ns-muesli-bowl': { alt: 'A white bowl of toasted granola with a spoon on a linen cloth', credit: unsplash('Elena Leya', 'foodistika', 'pqpW5wHweQo') },
   'ns-seeds-spoons': { alt: 'Spoons of seeds and ground grains laid on a sage-green surface', credit: unsplash('lucia tognacci', 'luciatognacci99', 'y3w8WZ6uJWI') },
+  'ns-seeds-spoons-teal': { alt: 'Spoons of seeds and ground grains laid on a blue-grey surface', credit: unsplash('lucia tognacci', 'luciatognacci99', 'y3w8WZ6uJWI') },
   // Torte Living's own product photos
   'mt-fruit-nut-muesli-1': { alt: 'La Mia Torte Fruit & Nut Muesli in a kraft pouch, beside a bowl of muesli and a glass of milk', credit: null },
   'mt-mango-muesli-1': { alt: 'La Mia Torte Nutty Mango Millet Muesli in a kraft pouch, beside a bowl of muesli and fresh mango', credit: null },
@@ -83,7 +84,7 @@ export const images: Record<string, ImageInfo> = {
   'ns-grain-texture': { alt: 'A close view of mixed whole grains, seeds and husks', credit: unsplash('Tahamie Farooqui', 'tami171091', 'GN3rHKNSMmc') },
 };
 
-export interface Sized { w: number; h: number; widths: number[]; lqip: string }
+export interface Sized { w: number; h: number; widths: number[]; lqip: string; edge?: string; edgeTop?: string }
 const sizes = generated as Record<string, Sized>;
 
 export function imageSet(id: string) {
@@ -97,5 +98,23 @@ export function imageSet(id: string) {
     height: s.h,
     lqip: s.lqip,
     alt: images[id]?.alt ?? '',
+    edge: s.edge ?? '#2b1a11',
   };
+}
+
+/**
+ * A page band colour that flows into a photo: the photo's own left-edge colour (scripts/edge-colours.mjs),
+ * same hue, deepened so white text reads on it (lightness at most 17%, saturation at most 45%).
+ */
+export function bandFor(id: string | undefined, fallback = '#2b1a11'): string {
+  const edge = id ? sizes[id]?.edge : undefined;
+  if (!edge) return fallback;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(edge.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l0 = (max + min) / 2, d = max - min;
+  const s0 = d === 0 ? 0 : d / (1 - Math.abs(2 * l0 - 1));
+  const h = d === 0 ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const l = Math.min(l0, 0.17), s = Math.min(s0, 0.45);
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h % 2) - 1)), m = l - c / 2;
+  const [rr, gg, bb] = h < 0 ? [c, 0, x] : h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
+  return '#' + [rr, gg, bb].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
 }

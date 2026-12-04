@@ -1,8 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/layout';
 import { HeroPhoto, Icon, Img, Reveal } from '../components/ui';
 import { brands, type BrandCode } from '../content/brands';
+import { bandFor } from '../content/images';
 import { bestsellerOrder, bestsellersPage, inSubcategory, shopAllPage, storeCategories, typeLabel, type StoreCategory, type Subcategory } from '../content/store';
 import type { CatalogueItem } from '../lib/api';
 import { trackViewItemList } from '../lib/analytics';
@@ -145,7 +146,8 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
 
   return (
     <div className="shop">
-      <header className={`coll-head wrap ${head.image ? 'coll-head--media' : ''}`}>
+      <header className={`coll-head wrap ${head.image ? 'coll-head--media' : ''} ${mode === 'category' && category ? `coll-head--${category.slug}` : ''}`}
+        style={head.image ? ({ '--band': (mode === 'category' && category?.band) || bandFor(head.image) } as CSSProperties) : undefined}>
         <div className="coll-head__text">
           <nav className="crumbs crumbs--inline" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -276,7 +278,7 @@ export function SubcategoryPage({ category, sub }: { category: StoreCategory; su
   const siblings = (category.sections ?? []).filter((s) => s.id !== sub.id);
   return (
     <div className="shop">
-      <section className="home-hero home-hero--sub" aria-labelledby="sub-h">
+      <section className="home-hero home-hero--sub" aria-labelledby="sub-h" style={{ '--band': category.band && sub.image === category.image ? category.band : bandFor(sub.image) } as CSSProperties}>
         <HeroPhoto id={sub.image} className="home-hero__img" />
         <div className="wrap home-hero__inner">
           <div className="home-hero__box hero__in">
