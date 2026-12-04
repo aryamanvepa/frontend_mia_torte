@@ -278,7 +278,7 @@ export function SubcategoryPage({ category, sub }: { category: StoreCategory; su
   const siblings = (category.sections ?? []).filter((s) => s.id !== sub.id);
   return (
     <div className="shop">
-      <section className="home-hero home-hero--sub" aria-labelledby="sub-h" style={{ '--band': category.band && sub.image === category.image ? category.band : bandFor(sub.image) } as CSSProperties}>
+      <section className={`home-hero home-hero--sub home-hero--${category.slug}`} aria-labelledby="sub-h" style={{ '--band': category.band && sub.image === category.image ? category.band : bandFor(sub.image) } as CSSProperties}>
         <HeroPhoto id={sub.image} className="home-hero__img" />
         <div className="wrap home-hero__inner">
           <div className="home-hero__box hero__in">

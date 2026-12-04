@@ -1874,3 +1874,17 @@ html { overflow-x: clip; }
     -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 6%, rgba(0,0,0,.4) 13%, rgba(0,0,0,.75) 21%, #000 30%);
             mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 6%, rgba(0,0,0,.4) 13%, rgba(0,0,0,.75) 21%, #000 30%); }
 }
+
+/* ================================================================ 2026-12-04 e: Nutri Sampoorn bands carry the photo's own wall texture
+   A seamless sheet blended from four plain patches of the spoons photo's backdrop (scripts/backdrop-tile.mjs), evenly lit
+   at #77979c. The sheet covers the same area of wall as the whole photo, so it is drawn at the photo's width and its
+   grain matches the photo beside it. */
+.coll-head--everyday-nourishment.coll-head--media::before {
+  content: ''; position: absolute; inset: 0 -100vmax; z-index: -1; pointer-events: none;
+  background: #77979c url('./assets/textures/ns-teal-wall.webp') repeat; background-size: 100vw; background-position: center top;
+}
+@media (min-width: 900px) {
+  .coll-head--everyday-nourishment.coll-head--media::before { background-size: calc(clamp(420px, 60svh, 600px) * .8); }
+}
+.home-hero--everyday-nourishment .hero-photo { background: #77979c url('./assets/textures/ns-teal-wall.webp') repeat; background-size: 100vw; }
+@media (min-width: 900px) { .home-hero--everyday-nourishment .hero-photo { background-size: var(--hero-h); } }
