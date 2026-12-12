@@ -2194,3 +2194,12 @@ html { overflow-x: clip; }
     }
   }
 }
+
+/* ================================================================ 2026-12-13: Nutri Sampoorn band text in white (client request).
+   A soft shadow keeps the small lines readable on the mid-tone teal; the chips keep dark text on their blush fill. */
+.coll-head--everyday-nourishment.coll-head--media .lede,
+.coll-head--everyday-nourishment.coll-head--media .coll-head__tagline,
+.coll-head--everyday-nourishment.coll-head--media .eyebrow,
+.coll-head--everyday-nourishment.coll-head--media .crumbs,
+.coll-head--everyday-nourishment.coll-head--media .crumbs a { color: #fff; text-shadow: 0 1px 3px rgba(28, 38, 39, .45); }
+.coll-head--everyday-nourishment.coll-head--media .crumbs a:hover { color: #fff; text-decoration: underline; }
