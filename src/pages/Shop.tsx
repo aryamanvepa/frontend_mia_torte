@@ -1,7 +1,7 @@
-import { useEffect, useMemo, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/layout';
-import { HeroPhoto, Icon, Img, Reveal } from '../components/ui';
+import { HeroPhoto, Icon, Img, Reveal, ZoneDivider } from '../components/ui';
 import { brands, type BrandCode } from '../content/brands';
 import { bandFor } from '../content/images';
 import { bestsellerOrder, bestsellersPage, inSubcategory, shopAllPage, storeCategories, typeLabel, type StoreCategory, type Subcategory } from '../content/store';
@@ -82,7 +82,13 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
   const sizeOpts = SIZES.filter((s) => productsWith((ps) => ps.some((x) => s.test(x.pack_grams))));
 
   const f = { type: get('type'), brand: get('brand'), price: get('price'), size: get('size'), diet: get('diet') };
-  const active = Object.values(f).some(Boolean);
+  const activeCount = Object.values(f).filter(Boolean).length;
+  const active = activeCount > 0;
+  const hasFilters = [types.length > 1 || f.type, brandCodes.length > 1 || f.brand, priceOpts.length > 1 || f.price, sizeOpts.length > 1 || f.size, diets.length > 1 || f.diet].some(Boolean);
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  const openSheet = () => sheetRef.current?.showModal();
+  const closeSheet = () => sheetRef.current?.close();
+  const clearFilters = () => setParams(params.get('sort') ? { sort: params.get('sort')! } : {}, { replace: true });
 
   const shown = useMemo(() => {
     const price = PRICES.find((p) => p.key === f.price);
@@ -133,6 +139,38 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'start' });
   }, [groups?.length]);
 
+  // Keep dialog state tidy across viewport resize, reset returnValue on close, and polyfill light-dismiss where closedby="any" is unsupported.
+  useEffect(() => {
+    const d = sheetRef.current;
+    if (!d) return;
+    const onClose = () => { d.returnValue = ''; };
+    d.addEventListener('close', onClose);
+    const mq = window.matchMedia('(min-width: 760px)');
+    const onMq = () => { if (mq.matches && d.open) d.close(); };
+    mq.addEventListener('change', onMq);
+
+    let onDown: ((e: PointerEvent) => void) | undefined;
+    let onUp: ((e: PointerEvent) => void) | undefined;
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (e: PointerEvent) => {
+        if (e.target !== d) return false;
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      onDown = (e) => { pressedOutside = outside(e); };
+      onUp = (e) => { if (pressedOutside && outside(e)) d.close(); };
+      d.addEventListener('pointerdown', onDown);
+      d.addEventListener('pointerup', onUp);
+    }
+    return () => {
+      d.removeEventListener('close', onClose);
+      mq.removeEventListener('change', onMq);
+      if (onDown) d.removeEventListener('pointerdown', onDown);
+      if (onUp) d.removeEventListener('pointerup', onUp);
+    };
+  }, []);
+
   const others = storeCategories.filter((c) => c.slug !== category?.slug);
   const select = (key: keyof typeof f, label: string, options: { value: string; label: string }[]) => options.length > 1 || f[key] ? (
     <label className="filter">
@@ -143,6 +181,23 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
       </select>
     </label>
   ) : null;
+  const filterControls = (
+    <>
+      {select('type', 'Type', types.map((t) => ({ value: t, label: t })))}
+      {select('brand', 'Brand', brandCodes.map((b) => ({ value: b, label: brands[b as BrandCode].name })))}
+      {select('price', 'Price', priceOpts.map((p) => ({ value: p.key, label: p.label })))}
+      {select('size', 'Pack size', sizeOpts.map((s) => ({ value: s.key, label: s.label })))}
+      {diets.length > 0 && select('diet', 'Diet', diets.map((d) => ({ value: d, label: DIETS[d] ?? d })))}
+    </>
+  );
+  const sortControl = (
+    <label className="filter filter--sort">
+      <span className="filter__label">Sort</span>
+      <select value={sort} onChange={(e) => set('sort', e.target.value === 'featured' ? '' : e.target.value)}>
+        {Object.entries(SORTS).filter(([k]) => k !== 'new' || newFlagMeaningful(items) || sort === 'new').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+      </select>
+    </label>
+  );
 
   return (
     <div className="shop">
@@ -167,25 +222,44 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
       </header>
 
       <div className="filters wrap" role="region" aria-label="Filter and sort">
+        <div className="filters__mobile-bar">
+          {hasFilters ? (
+            <button type="button" className="filters__trigger" onClick={openSheet}>
+              <Icon name="filter" size={16} />
+              <span>Filters</span>
+              {activeCount > 0 && <span className="filters__badge">{activeCount}</span>}
+            </button>
+          ) : <span />}
+          {sortControl}
+        </div>
         <div className="filters__row">
-          {select('type', 'Type', types.map((t) => ({ value: t, label: t })))}
-          {select('brand', 'Brand', brandCodes.map((b) => ({ value: b, label: brands[b as BrandCode].name })))}
-          {select('price', 'Price', priceOpts.map((p) => ({ value: p.key, label: p.label })))}
-          {select('size', 'Pack size', sizeOpts.map((s) => ({ value: s.key, label: s.label })))}
-          {diets.length > 0 && select('diet', 'Diet', diets.map((d) => ({ value: d, label: DIETS[d] ?? d })))}
-          <label className="filter filter--sort">
-            <span className="filter__label">Sort</span>
-            <select value={sort} onChange={(e) => set('sort', e.target.value === 'featured' ? '' : e.target.value)}>
-              {Object.entries(SORTS).filter(([k]) => k !== 'new' || newFlagMeaningful(items) || sort === 'new').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-            </select>
-          </label>
+          {filterControls}
+          {sortControl}
           {active && (
-            <button type="button" className="linkbtn filters__clear" onClick={() => setParams(params.get('sort') ? { sort: params.get('sort')! } : {}, { replace: true })}>
+            <button type="button" className="linkbtn filters__clear" onClick={clearFilters}>
               Clear filters
             </button>
           )}
         </div>
       </div>
+
+      <dialog ref={sheetRef} className="filter-sheet" aria-labelledby="filter-sheet-title" {...({ closedby: 'any' } as any)}>
+        <div className="filter-sheet__head">
+          <h1 id="filter-sheet-title" className="filter-sheet__title">Filters</h1>
+          <button type="button" className="icon-btn" onClick={closeSheet} aria-label="Close filters">
+            <Icon name="close" />
+          </button>
+        </div>
+        <div className="filter-sheet__body">
+          {filterControls}
+        </div>
+        <div className="filter-sheet__foot">
+          {active && <button type="button" className="btn btn--line" onClick={clearFilters}>Clear all</button>}
+          <button type="button" className="btn btn--terracotta" onClick={closeSheet} autoFocus>
+            Show {shown.length} {shown.length === 1 ? 'product' : 'products'}
+          </button>
+        </div>
+      </dialog>
 
       <section className="wrap shop__results" aria-live="polite" aria-label={head.title}>
         {status === 'loading' && <GridSkeleton n={4} />}
@@ -233,6 +307,8 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
           </div>
         ))}
       </section>
+
+      <ZoneDivider />
 
       <section className="wrap section section--tight related-cats" aria-labelledby="more-h">
         <h2 id="more-h" className="display display--sm">{mode === 'category' ? 'Explore more' : 'Shop by craving'}</h2>
@@ -306,6 +382,7 @@ export function SubcategoryPage({ category, sub }: { category: StoreCategory; su
           <div className="soon"><p className="soon__text">{category.empty}</p><Link to={paths.category(category)} className="btn btn--line">See all {category.title}</Link></div>
         ))}
       </section>
+      <ZoneDivider />
       <section className="wrap section section--tight related-cats" aria-labelledby="sub-more-h">
         <h2 id="sub-more-h" className="display display--sm">More from {category.title}</h2>
         <ul className="related-cats__list">

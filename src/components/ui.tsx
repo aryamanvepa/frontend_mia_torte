@@ -94,7 +94,7 @@ export function HeroPhoto({ id, className = '' }: { id: string; className?: stri
   return (
     <div className={`hero-photo ${className}`} style={style}>
       <div className="hero-photo__fill" aria-hidden="true" />
-      <Img id={id} eager sizes="(min-width: 900px) 60vw, 100vw" className="hero-photo__img" />
+      <Img id={id} eager sizes="100vw" className="hero-photo__img" />
     </div>
   );
 }
@@ -172,4 +172,9 @@ export function Icon({ name, size = 20, className }: { name: keyof typeof paths 
 
 export function Spinner() {
   return <span className="spinner" aria-hidden="true" />;
+}
+
+/** Editorial zone divider: tapered hairline with centered gold diamond. */
+export function ZoneDivider({ className = '' }: { className?: string }) {
+  return <div className={`zone-divider wrap ${className}`.trim()} aria-hidden="true"><span /></div>;
 }

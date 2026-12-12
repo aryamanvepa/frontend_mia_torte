@@ -48,7 +48,7 @@ export const images: Record<string, ImageInfo> = {
 
   'craft-flour-hands': { alt: 'A baker\'s hands dusting flour over a dark work table', credit: unsplash('Mae Mu', 'picoftasty', 'rgRbqFweGF0') },
   'craft-kneading': { alt: 'Hands kneading a ball of dough on a floured table', credit: unsplash('Skyler Ewing', 'skylerewing', '2uiZDQYTHBM') },
-  'chocolate-cocoa': { alt: 'Dark chocolate and cocoa powder in a metal bowl', credit: unsplash('Monika Grabkowska', 'moniqa', 'jEu4F6oJtUQ') },
+  'chocolate-cocoa': { alt: 'Rich cocoa-dusted chocolate truffles stacked on a dark wooden board', credit: null },
   'category-brownies': { alt: 'A stack of fudgy chocolate brownies on a white plate', credit: unsplash('Anna Przepiorka', 'myphotoland', 'LjtviHokbr4') },
   'ns-atta-bowl': { alt: 'A bowl of fine flour with ears of wheat on a dark background', credit: unsplash('Roman Matveev', 'matveevr', 'quVArOn8-30') },
   'category-dosa': { alt: 'A golden dosa served on a banana leaf with chutneys', credit: unsplash('Pavan Reddy', 'pavan_09', 'JJhZ34RRyfk') },
@@ -80,6 +80,7 @@ export const images: Record<string, ImageInfo> = {
   'gift-hamper-5': { alt: 'Peri Peri Veggie Crisps, jars of bean mix and millet crunch with a golden diya and a gold thank-you gift bag', credit: null },
   'gift-hamper-6': { alt: 'A wide festive hamper of muesli, snack jars and atta under gold tulle, with a lantern and baby’s breath', credit: null },
   'mt-cookie-box-1': { alt: 'La Mia Torte cookies in gift boxes and a Diwali gift pack of assorted cookies', credit: null },
+  'home-hero-cookies': { alt: 'Freshly baked golden chocolate-chip cookies stacked warm', credit: null },
   'mt-oreo-cream-1': { alt: 'A cookies-and-cream cookie with chocolate sandwich-biscuit pieces and white chocolate chunks', credit: null },
   'ns-grain-texture': { alt: 'A close view of mixed whole grains, seeds and husks', credit: unsplash('Tahamie Farooqui', 'tami171091', 'GN3rHKNSMmc') },
 };
