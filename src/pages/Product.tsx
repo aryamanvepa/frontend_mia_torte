@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { BagStepper, ProductCard, useComplements } from '../components/layout';
 import { PackArt } from '../components/PackArt';
 import { BrandLogo } from '../components/BrandLogo';
-import { Icon, Img, PlaceholderTag, Price, Reveal, Spinner, StockNote, Stepper, Text } from '../components/ui';
+import { Icon, Img, PlaceholderTag, Price, Reveal, Spinner, StockNote, Stepper, Text, ZoneDivider } from '../components/ui';
 import { NUTRITION_ROWS, type Dietary } from '../content/products';
 import { HIDE_TEST_DATA } from '../content/test-labels';
 import { HAS_CONTACT, POLICY_LIVE, SHOW_PLACEHOLDER_FLAGS, copyText, draft, mailHref, site, telHref, type Copy } from '../content/site';
@@ -313,15 +313,18 @@ export default function Product() {
   );
   const allergy = HIDE_TEST_DATA && !c.allergens ? <AllergyLine /> : null;
   const grid = (id: string, eyebrow: string, title: string, list: CatalogueItem[]) => list.length > 0 && (
-    <section className="section section--tight wrap" aria-labelledby={id}>
-      <Reveal className="section__head">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 id={id} className="display display--md">{title}</h2>
-      </Reveal>
-      <div className="grid grid--feature">
-        {list.map((i, n) => <Reveal key={i.code} delay={n * 80}><ProductCard code={i.code} /></Reveal>)}
-      </div>
-    </section>
+    <>
+      <ZoneDivider />
+      <section className="section section--tight wrap" aria-labelledby={id}>
+        <Reveal className="section__head">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 id={id} className="display display--md">{title}</h2>
+        </Reveal>
+        <div className="grid grid--feature">
+          {list.map((i, n) => <Reveal key={i.code} delay={n * 80}><ProductCard code={i.code} /></Reveal>)}
+        </div>
+      </section>
+    </>
   );
 
   return (
@@ -467,10 +470,13 @@ export default function Product() {
       )}
 
       {item.rating && item.review_count ? (
-        <section className="wrap section section--tight" id="reviews" aria-labelledby="reviews-h">
-          <h2 id="reviews-h" className="display display--sm">Reviews</h2>
-          <p>{item.rating.toFixed(1)} out of 5, from {item.review_count} reviews.</p>
-        </section>
+        <>
+          <ZoneDivider />
+          <section className="wrap section section--tight" id="reviews" aria-labelledby="reviews-h">
+            <h2 id="reviews-h" className="display display--sm">Reviews</h2>
+            <p>{item.rating.toFixed(1)} out of 5, from {item.review_count} reviews.</p>
+          </section>
+        </>
       ) : null}
     </div>
   );

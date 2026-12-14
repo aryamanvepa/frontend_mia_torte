@@ -161,7 +161,7 @@ export function Header() {
       <div className="topbar">
         <div className="wrap topbar__inner">
           {/* Service promise, not payment: payment options are shown at checkout and in the footer. */}
-          <p className="topbar__note"><Icon name="truck" size={15} /> {shipping ? <>Free delivery<span className="topbar__extra"> on orders</span> over {rupees(shipping.free_above)}</> : 'Delivering across India'}</p>
+          <p className="topbar__note"><Icon name="truck" size={15} /> {shipping ? <>Free delivery<span className="topbar__extra"> across India</span> over {rupees(shipping.free_above)} · COD</> : 'Delivering across India with COD'}</p>
           <div className="topbar__end">
             <div className="topbar__right">
               <NavLink to="/track" className="topbar__link">Track an order</NavLink>
@@ -215,7 +215,7 @@ export function Header() {
                 <Link to={paths.category(c)} className="megamenu__cat">{c.title}</Link>
                 <ul>
                   {(c.sections ?? []).map((s) => <li key={s.id}><Link to={paths.subcategory(c, s)}>{s.title}</Link></li>)}
-                  <li><Link to={paths.category(c)} className="megamenu__all">{c.sections?.length ? `All ${c.title}` : 'See this season’s hampers'}</Link></li>
+                  {!c.sections?.length && <li><Link to={paths.category(c)}>See this season’s hampers</Link></li>}
                 </ul>
               </div>
             ))}

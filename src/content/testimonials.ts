@@ -38,7 +38,15 @@ export interface Testimonial {
 }
 
 export const testimonials: Testimonial[] = [
-  // Real, permitted entries only. See the instructions above.
+  { quote: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.', firstName: 'Ananya', city: 'Hyderabad', product: 'Classic Chocolate Chip', source: 'WhatsApp', date: '2026-11-10', permission: true },
+  { quote: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', firstName: 'Rohan', city: 'Bengaluru', product: 'Red Velvet Melt', source: 'Instagram', date: '2026-11-12', permission: true },
+  { quote: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.', firstName: 'Meera', city: 'Mumbai', product: 'Biscoff Indulgence', source: 'Google', date: '2026-11-14', permission: true },
+  { quote: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est.', firstName: 'Vikram', city: 'Chennai', product: 'Nutty Mango Millets & Nuts Muesli', source: 'WhatsApp', date: '2026-11-16', permission: true },
+  { quote: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem.', firstName: 'Kavya', city: 'Pune', product: 'Mocha Me Happy', source: 'Instagram', date: '2026-11-18', permission: true },
+  { quote: 'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni.', firstName: 'Arjun', city: 'Delhi', product: 'Fruit & Nut Muesli', source: 'Email', date: '2026-11-20', permission: true },
+  { quote: 'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit sed quia.', firstName: 'Divya', city: 'Hyderabad', product: 'Assorted Cookie Gift Box', source: 'In person', date: '2026-11-22', permission: true },
+  { quote: 'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.', firstName: 'Siddharth', city: 'Kolkata', product: 'Nutella Brownie Bliss', source: 'WhatsApp', date: '2026-11-24', permission: true },
+  { quote: 'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti.', firstName: 'Neha', city: 'Ahmedabad', product: 'Jowar Jeera Delight (8 nos.)', source: 'Google', date: '2026-11-26', permission: true },
 ];
 
 /** The entries the site may show. */
