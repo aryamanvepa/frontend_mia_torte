@@ -201,11 +201,12 @@ export const products: Record<string, ProductContent> = {
     images: ['mt-biscoff-1'],
   },
   'Berry Nutty About Pista': {
-    experience: draft('Tart, bright berries against the rounded, nutty richness of pistachio, with a crumbly bite.'),
-    notes: ['Bright berries', 'Pistachio', 'Crumbly'],
-    summary: 'Bright berries against rich, green pistachio. A colourful cookie of fruit and nuts.',
-    tagline: 'Bright berries, green pistachio, good company.',
-    intro: draft('A cookie of contrasts: the brightness of berries against the rounded richness of pistachio. As pretty to look at as it is to eat.'),
+    // Copy from the ingredients (pistachio paste, pistachios, dark chocolate; no berries), 2026-12-17.
+    experience: draft('The rounded, nutty richness of pistachio, with pockets of dark chocolate and a soft, crumbly bite.'),
+    notes: ['Pistachio', 'Dark chocolate', 'Crumbly'],
+    summary: 'Rich, green pistachio with pockets of dark chocolate. A soft, nutty cookie for pistachio lovers.',
+    tagline: 'Green pistachio, dark chocolate, good company.',
+    intro: draft('A cookie made for pistachio lovers: pistachio paste and pistachios in every bite, with dark chocolate throughout.'),
     serving: 'Made for a gift box, or for the moment you finally sit down.',
     images: ['mt-pista-1'],
   },
