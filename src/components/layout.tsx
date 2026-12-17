@@ -21,7 +21,7 @@ const NAV = [
 ];
 
 export function Wordmark({ as: Tag = 'span' }: { as?: 'span' | 'p' }) {
-  return <Tag className="wordmark wordmark--house"><span className="wordmark__name">Torte Living</span><span className="wordmark__sub">La Mia Torte · Nutri Sampoorn</span></Tag>;
+  return <Tag className="wordmark wordmark--house"><span className="wordmark__name">Torte Living</span><span className="wordmark__sub">La Mia Torte · NutriSampoorn</span></Tag>;
 }
 
 // ---------------------------------------------------------------- search box (header)
@@ -61,11 +61,11 @@ function SearchBox({ onDone, autoFocus }: { onDone?: () => void; autoFocus?: boo
 }
 
 // ---------------------------------------------------------------- header
-/** The Nutri Sampoorn logo (client artwork, transparent WebP), for the header link to its section. */
+/** The NutriSampoorn logo (client artwork, transparent WebP), for the header link to its section. */
 export function NsLogo({ height = 46, className = '', onDark = false }: { height?: number; className?: string; onDark?: boolean }) {
   const src = (w: number) => `${import.meta.env.BASE_URL}brand/nutri-sampoorn-logo-${onDark ? 'dark-' : ''}${w}.webp`;
   const width = Math.round(height * (640 / 230));
-  return <img className={`ns-logo ${className}`} src={src(640)} srcSet={`${src(320)} 320w, ${src(640)} 640w, ${src(947)} 947w`} sizes={`${width}px`} width={width} height={height} alt="Nutri Sampoorn" loading="eager" decoding="async" />;
+  return <img className={`ns-logo ${className}`} src={src(640)} srcSet={`${src(320)} 320w, ${src(640)} 640w, ${src(947)} 947w`} sizes={`${width}px`} width={width} height={height} alt="NutriSampoorn" loading="eager" decoding="async" />;
 }
 
 /** WhatsApp and the two Instagram accounts: compact icon links (info bar) or labelled (footer). */
@@ -73,7 +73,7 @@ export function SocialLinks({ labels = false, className = '' }: { labels?: boole
   const items = [
     { href: social.whatsapp, icon: 'whatsapp', label: 'WhatsApp', aria: 'Chat with us on WhatsApp (opens in a new tab)' },
     { href: social.instagramMT, icon: 'instagram', label: 'La Mia Torte', aria: 'La Mia Torte on Instagram (opens in a new tab)' },
-    { href: social.instagramNS, icon: 'instagram', label: 'Nutri Sampoorn', aria: 'Nutri Sampoorn on Instagram (opens in a new tab)' },
+    { href: social.instagramNS, icon: 'instagram', label: 'NutriSampoorn', aria: 'NutriSampoorn on Instagram (opens in a new tab)' },
   ];
   return (
     <ul className={`social ${labels ? 'social--labels' : ''} ${className}`}>
@@ -178,7 +178,7 @@ export function Header() {
               aria-label={menu ? 'Close menu' : 'Open menu'}>
               <Icon name={menu ? 'close' : 'menu'} size={24} />
             </button>
-            {/* Wide screens: Home, Shop (menu of categories and their products) and Nutri Sampoorn. */}
+            {/* Wide screens: Home, Shop (menu of categories and their products) and NutriSampoorn. */}
             <nav className="primary-nav" aria-label="Main">
               <NavLink to="/" end className="primary-nav__link">Home</NavLink>
               <span className="primary-nav__shop" onMouseEnter={() => hoverShop(true)} onMouseLeave={() => hoverShop(false)}>
@@ -319,7 +319,7 @@ export function Footer() {
         <Link to={paths.brand(nutriSampoorn)} className="footer__logo"><NsLogo height={60} onDark /></Link>
       </div>
       <div className="wrap footer__legal">
-        <p>La Mia Torte and Nutri Sampoorn are brands of {site.legalEntity}{[site.fssaiLicence, site.gstin].filter((c) => c != null).map((c, i) => <span key={i}> · <Text copy={c} /></span>)}</p>
+        <p>La Mia Torte and NutriSampoorn are brands of {site.legalEntity}{[site.fssaiLicence, site.gstin].filter((c) => c != null).map((c, i) => <span key={i}> · <Text copy={c} /></span>)}</p>
         {site.registeredAddress && <p className="footer__address">Registered office: <Text copy={site.registeredAddress} /></p>}
         <p>© {year} {site.legalEntity.replace(/\.$/, '')}. All prices include GST. Payment on delivery; payment options are shown at checkout.</p>
         <p><Link to="/credits">Photo credits</Link></p>
@@ -661,7 +661,10 @@ export function ProductCard({ code, priority }: { code: string; priority?: boole
       </Link>
       <div className="card__body">
         <h3 className="card__title"><Link to={href}>{titleOf(item)}</Link></h3>
-        {(c.summary || c.tagline) && <p className="card__summary">{c.summary ?? c.tagline}</p>}
+        {c.highlights?.length ? (
+          <ul className="card__highlights" aria-label="Highlights">{c.highlights.slice(0, 4).map((h) => <li key={h}>{h}</li>)}</ul>
+        ) : null}
+        {(c.summary || c.tagline) && <p className={`card__summary ${c.highlights?.length ? 'card__summary--full' : ''}`}>{c.summary ?? c.tagline}</p>}
         <div className="card__buy">
         {many ? (
           <label className="card__size">

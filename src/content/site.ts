@@ -1,6 +1,6 @@
 // =====================================================================
 // HOUSE CONTENT — Torte Living details, legal lines and policy pages.
-// Brand copy (La Mia Torte, Nutri Sampoorn) lives in ./brands.ts,
+// Brand copy (La Mia Torte, NutriSampoorn) lives in ./brands.ts,
 // product copy in ./products.ts.
 //
 // Two kinds of flag are shown on the site while SHOW_PLACEHOLDER_FLAGS is true:
@@ -62,7 +62,7 @@ export const site: {
 
 /** WhatsApp and Instagram (info bar and footer). Approved 2026-11-28. */
 export const social = {
-  whatsapp: `https://wa.me/917330616222?text=${encodeURIComponent('Hi! I have a question about La Mia Torte / Nutri Sampoorn')}`,
+  whatsapp: `https://wa.me/917330616222?text=${encodeURIComponent('Hi! I have a question about La Mia Torte / NutriSampoorn')}`,
   instagramMT: 'https://www.instagram.com/miatortebakery',
   instagramNS: 'https://www.instagram.com/nutrisampoorn/',
 };
@@ -98,7 +98,7 @@ export const isMissing = (c: Copy | null | undefined) => c == null || (isPlaceho
 export const house = {
   eyebrow: 'Torte Living',
   title: 'Two houses.\nOne way of eating well.',
-  intro: 'La Mia Torte and Nutri Sampoorn are very different brands that share a conviction: food deserves thought and attention. Good ingredients, carefully developed recipes, and an appreciation of the finer things in everyday living.',
+  intro: 'La Mia Torte and NutriSampoorn are very different brands that share a conviction: food deserves thought and attention. Good ingredients, carefully developed recipes, and an appreciation of the finer things in everyday living.',
   beliefTitle: 'Food deserves thought.',
   beliefs: [
     { title: 'Ingredients first', text: 'Every recipe begins with the question of what goes into it, and why.' },
@@ -107,7 +107,7 @@ export const house = {
   ],
   doors: {
     MT: { kicker: 'The boutique bakery', line: 'Little indulgences, beautifully made.', cta: 'Enter La Mia Torte' },
-    NS: { kicker: 'The contemporary pantry', line: 'Tradition, thoughtfully reimagined.', cta: 'Enter Nutri Sampoorn' },
+    NS: { kicker: 'The contemporary pantry', line: 'Tradition, thoughtfully reimagined.', cta: 'Enter NutriSampoorn' },
   },
 };
 
@@ -229,7 +229,7 @@ export const pages: Record<'shipping' | 'privacy' | 'terms', PolicyPage> = {
     sections: [
       {
         heading: 'Who we are',
-        body: `This website and its shop are run by ${legalLine}. La Mia Torte and Nutri Sampoorn are our brands. ${copyText(site.gstin ?? '')}. ${copyText(site.fssaiLicence ?? '')}.`,
+        body: `This website and its shop are run by ${legalLine}. La Mia Torte and NutriSampoorn are our brands. ${copyText(site.gstin ?? '')}. ${copyText(site.fssaiLicence ?? '')}.`,
       },
       { heading: 'Prices and payment', body: 'Prices are in Indian rupees and include GST. The delivery charge is shown before you order. Payment is cash on delivery only.' },
       {

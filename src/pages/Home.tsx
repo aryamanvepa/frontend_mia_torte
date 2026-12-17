@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/layout';
-import { HeroPhoto, Icon, Img, Reveal, ZoneDivider } from '../components/ui';
+import { Icon, Img, Reveal, ZoneDivider } from '../components/ui';
 import { bandFor } from '../content/images';
 import { storeCategories, storeHome } from '../content/store';
 import { publishedTestimonials, sampleTestimonials } from '../content/testimonials';
@@ -33,9 +33,13 @@ export function StoreHome() {
 
   return (
     <>
-      {/* 1 · Hero: baked cookie showcase across the screen with clean floating ivory type */}
+      {/* 1 · Hero: a collage of the whole range at a glance (client call, 2026-12-17), with floating ivory type */}
       <section className="home-hero home-hero--main" aria-labelledby="home-hero-h" style={{ '--band': bandFor('home-hero-cookies') } as CSSProperties}>
-        <HeroPhoto id="home-hero-cookies" className="home-hero__img" />
+        <div className="hero-photo home-hero__img home-collage">
+          {storeHome.heroCollage.map((id, n) => (
+            <Img key={id} id={id} eager={n < 2} sizes="(min-width: 900px) 25vw, 50vw" className="home-collage__img" />
+          ))}
+        </div>
         <div className="wrap home-hero__inner">
           <div className="home-hero__box hero__in">
             <h1 id="home-hero-h" className="display home-hero__title">{lines(storeHome.heroTitle)}</h1>
@@ -125,7 +129,7 @@ export function StoreHome() {
           <div className="testimonials__invite-btns">
             <a href={social.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--terracotta" aria-label="Share your story on WhatsApp (opens in a new tab)"><Icon name="whatsapp" size={18} /> WhatsApp</a>
             <a href={social.instagramMT} target="_blank" rel="noopener noreferrer" className="btn btn--line" aria-label="La Mia Torte on Instagram (opens in a new tab)"><Icon name="instagram" size={18} /> La Mia Torte</a>
-            <a href={social.instagramNS} target="_blank" rel="noopener noreferrer" className="btn btn--line" aria-label="Nutri Sampoorn on Instagram (opens in a new tab)"><Icon name="instagram" size={18} /> Nutri Sampoorn</a>
+            <a href={social.instagramNS} target="_blank" rel="noopener noreferrer" className="btn btn--line" aria-label="NutriSampoorn on Instagram (opens in a new tab)"><Icon name="instagram" size={18} /> NutriSampoorn</a>
           </div>
         </div>
       </section>

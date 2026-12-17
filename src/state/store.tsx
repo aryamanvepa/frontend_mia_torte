@@ -140,7 +140,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
     const demo = [
       [pick('Classic Chocolate Chip'), 2], [pick('Peri Peri Trail Mix'), 1],
-      [pick('Multigrain Superseed Atta (MGA)', 1000), 1], [pick('Instant Pesarattu Dosa Mix'), 1],
+      [pick('Multigrain Superseed Atta (MGA)', 1000), 1], [pick('HP Instant Pesarattu Dosa Mix'), 1],
     ] as const;
     setLines(demo.filter(([i]) => i).map(([i, qty]) => ({ code: i!.code, qty })));
     u.searchParams.delete('bag');

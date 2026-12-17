@@ -116,21 +116,21 @@ const PRODUCT_ART: Record<string, [string, string, Accent?]> = {
   'Nutty Mango Millets & Nuts Muesli': ['#fbe7b5', '#9a5a0c', 'mango'],
   'Nutty Orange Millets & Nuts Muesli': ['#fde0c4', '#b4520f', 'orange'],
   'Crunchy Strawberry Millets & Nuts Muesli': ['#f8dcdc', '#a3303f', 'strawberry'],
-  'Peri Peri Vegie Chips': ['#f6d8c6', '#a32a18', 'chilli'],
+  'Peri Peri Veggie Chips': ['#f6d8c6', '#a32a18', 'chilli'],
   'Pudina Millet Crunch': ['#dcebdc', '#2f5e3a', 'leaf'],
   'Salted Nuts & Bean Crunch': ['#ede6d8', '#4b3a28', 'salt'],
   'Peri Peri Trail Mix': ['#f3d3c2', '#8f2817', 'chilli'],
   'Masala Protein Bean Mix': ['#f1ddbf', '#8a4512', 'spice'],
   'Multigrain Superseed Atta (MGA)': ['#ece4d2', '#5a4524'],
   'Gluten Free Superseed Atta': ['#e5e7d6', '#3f4a2c'],
-  'Ragi Flour': ['#e9d6cc', '#6a3424'],
-  'Bajra Flour': ['#e4e0d3', '#4c4a3a'],
-  'Jowar Flour': ['#f2ead6', '#6b5a33'],
-  'Sattu (Roasted Gram Flour)': ['#efdcbc', '#7a5320'],
-  'Instant MultiMillet Dosa Mix': ['#f3e3c2', '#7a4a17'],
-  'Instant Pesarattu Dosa Mix': ['#dfe8d2', '#3f5a2a', 'leaf'],
-  'Instant Multigrain Dosa Mix': ['#f0e1c6', '#6e4319'],
-  'Instant Peanut Putana Chutney': ['#efd9bb', '#7b3f17', 'chilli'],
+  'Ragi Flour (Finger Millet)': ['#e9d6cc', '#6a3424'],
+  'Bajra Flour (Pearl Millet)': ['#e4e0d3', '#4c4a3a'],
+  'White Jowar Flour (Sorghum)': ['#f2ead6', '#6b5a33'],
+  'Whole-Chilka Sattu (Roasted Gram Flour)': ['#efdcbc', '#7a5320'],
+  'HP MultiMillet Instant Dosa Mix': ['#f3e3c2', '#7a4a17'],
+  'HP Instant Pesarattu Dosa Mix': ['#dfe8d2', '#3f5a2a', 'leaf'],
+  'HP Multigrain Instant Dosa Mix': ['#f0e1c6', '#6e4319'],
+  'Signature Instant Peanut Putana Chutney': ['#efd9bb', '#7b3f17', 'chilli'],
 };
 
 function hash(s: string) {
@@ -165,7 +165,7 @@ export function PackArt({ product, category, brandCode, variant = 'card' }: {
           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{accents[art[2]]}</svg>
       )}
       {variant !== 'thumb' && product && <span className="pack__name" aria-hidden="true">{product}</span>}
-      {variant !== 'thumb' && !HIDE_TEST_DATA && <span className="pack__note" aria-hidden="true">{variant === 'hero' ? `${isMT ? 'La Mia Torte' : 'Nutri Sampoorn'} · photograph to follow` : 'Photo to follow'}</span>}
+      {variant !== 'thumb' && !HIDE_TEST_DATA && <span className="pack__note" aria-hidden="true">{variant === 'hero' ? `${isMT ? 'La Mia Torte' : 'NutriSampoorn'} · photograph to follow` : 'Photo to follow'}</span>}
     </div>
   );
 }

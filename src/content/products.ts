@@ -66,6 +66,8 @@ export interface ProductContent {
    * Written from the product name and category only: Torte Living to confirm.
    */
   summary?: string;
+  /** Up to four short points shown as a strip on product cards, between the name and the summary. */
+  highlights?: string[];
   /** Considered products: what it tastes like, in a few words (shown in "At a glance"). */
   taste?: string;
   /** One line under the title. */
@@ -74,10 +76,10 @@ export interface ProductContent {
   intro?: Copy;
   /** What goes into it and why. */
   ingredientStory?: Copy;
-  /** La Mia Torte: flavour & texture. Nutri Sampoorn: preparation. */
+  /** La Mia Torte: flavour & texture. NutriSampoorn: preparation. */
   experience?: Copy;
   experienceLabel?: string;
-  /** Short tasting notes (La Mia Torte) or "good for" uses (Nutri Sampoorn). */
+  /** Short tasting notes (La Mia Torte) or "good for" uses (NutriSampoorn). */
   notes?: string[];
   notesLabel?: string;
   serving?: Copy;
@@ -276,19 +278,23 @@ export const products: Record<string, ProductContent> = {
   },
 
   // ============================================================ LA MIA TORTE · Savoury snacks
-  'Peri Peri Vegie Chips': {
+  'Peri Peri Veggie Chips': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['9 Dehydrated Veggies', 'Bold & Tangy Spice', 'Light & Crispy', 'Guilt-Free Crunch'],
+    summary: "Crispy, dehydrated exotic vegetables—ladyfinger, green beans, green and yellow zucchini, beetroot, sweet potato, potato, carrots and radish—seasoned with a zesty peri-peri kick. Real vegetables, with all the crunch of classic chips.",
     experience: draft('Thin, crisp vegetable chips with a tangy peri peri heat that builds as you go.'),
     notes: ['Crisp', 'Tangy heat', 'Moreish'],
-    summary: 'Crunchy vegetable chips with a bold, tangy peri peri kick. A savoury snack with some heat.',
     tagline: 'Bright heat, serious crunch.',
     intro: draft('Vegetable chips with the fiery, tangy warmth of peri peri. For the evening hour, the long drive, and anyone who likes a snack with some personality.'),
     serving: 'Tip into a bowl for the table, with something cold to drink.',
     images: ['test-veg-chips'],
   },
   'Pudina Millet Crunch': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Puffed Millets, Seeds & Nuts', 'Refreshing Pudina', 'Roasted Not Fried', 'Light & Crisp'],
+    summary: "Light, crispy puffed millets tossed with crunchy seeds and nuts, coated in cooling garden mint (pudina) and mild spices. Airy, wholesome and fibre-rich—the ideal companion for your evening chai.",
     experience: draft('A light, crunchy millet bite with a cool, fresh mint finish. Savoury and clean, never heavy.'),
     notes: ['Cool mint', 'Light crunch', 'Savoury'],
-    summary: 'Cool mint on crisp, crunchy millet. A savoury millet snack for tea time.',
     tagline: 'Cool mint, crisp millet.',
     intro: draft('Pudina, the mint of Indian chutneys and chaas, brings its cool lift to a crunchy millet snack. A tea-time companion with a clean, green finish.'),
     serving: 'With evening chai, or alongside a glass of chilled chaas.',
@@ -296,27 +302,33 @@ export const products: Record<string, ProductContent> = {
     images: ['mt-pudina-crunch-2', 'mt-pudina-crunch-1'],
   },
   'Salted Nuts & Bean Crunch': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Lightly Salted', 'Seeds, Nuts & Berries', 'Roasted Beans', 'Plant Protein'],
+    summary: "The classic, lightly salted sister to our Peri Peri Trail Mix: pumpkin, sunflower, flax and melon seeds, crunchy nuts, roasted beans and sweet berries. With plant protein, omega-3s and natural biotin from the seeds, for everyday snacking.",
     experience: draft('Crunchy nuts and beans with just enough salt to bring out their toasty flavour.'),
     notes: ['Toasty', 'Lightly salted', 'Big crunch'],
-    summary: 'Crunchy nuts and beans, simply salted. A moreish savoury mix for sharing, or not.',
     tagline: 'Simply salted. Seriously moreish.',
     intro: draft('Nuts and crunchy beans, simply salted. The kind of snack that disappears from the bowl before anyone quite notices.'),
     serving: 'Set out a bowl when friends come over, or keep a jar on your desk.',
     images: ['mt-salted-nuts-1', 'mt-salted-nuts-2'],
   },
   'Peri Peri Trail Mix': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Seeds, Nuts & Berries', 'Plant Protein', 'Roasted & Crunchy', 'Zesty Peri Peri'],
+    summary: "Roasted pumpkin, sunflower, flax and melon seeds with crunchy nuts, roasted beans and sweet berries—tossed in bold peri-peri spice. With plant protein, zinc and natural biotin from the seeds, for a snack with real substance.",
     experience: draft('A crunchy mix with a tangy, smoky peri peri coating and a little heat on the finish.'),
     notes: ['Tangy', 'A little heat', 'Crunchy mix'],
-    summary: 'Bold peri peri seasoning on a crunchy trail mix. Savoury, with a little heat.',
     tagline: 'For the road, the trail and the desk drawer.',
     intro: draft('A trail mix with a spark: crunchy bites tossed in peri peri, for a gentle heat and a tangy finish.'),
     serving: 'Pack a handful for the commute, the trek or the long afternoon.',
     images: ['mt-trail-mix-1'],
   },
   'Masala Protein Bean Mix': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['High Plant Protein', 'Edamame & Broad Beans', 'Roasted & Crunchy', 'Warm Indian Masala'],
+    summary: "A protein-rich blend of roasted broad beans, edamame, green and white peas, almonds and peanuts, tossed in warm Indian spices. Deeply crunchy, high in fibre and boldly spiced—the snack for evening cravings.",
     experience: draft('Crunchy beans with a warm, savoury masala: chatpata, a little spicy and very hard to stop eating.'),
     notes: ['Warm masala', 'Chatpata', 'Crunchy beans'],
-    summary: 'Crunchy beans tossed in warm Indian masala. A savoury, spiced bean snack.',
     tagline: 'Masala-spiced and full of crunch.',
     intro: draft('Crunchy beans tossed in a warm Indian masala: a savoury snack for the hours between meals.'),
     serving: 'With a cup of tea, or squeezed with lemon and tossed with chopped onion and coriander for a quick chaat.',
@@ -345,9 +357,11 @@ export const products: Record<string, ProductContent> = {
     serving: 'Serve hot with ghee, a bowl of dal and something pickled.',
     images: ['test-gf-atta'],
   },
-  'Ragi Flour': {
+  'Ragi Flour (Finger Millet)': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Calcium-Rich', 'Freshly Milled', 'Gluten-Free', 'High Fibre'],
+    summary: "Earthy, wholesome and naturally rich in calcium and iron. Freshly milled from whole finger millet—ideal for soft rotis, crispy dosas, traditional mudde and nourishing porridges.",
     experience: draft('For rotis, mix with hot water and knead while warm; the dough comes together more easily that way. For dosas, combine with rice flour and buttermilk and rest the batter for fifteen minutes. For porridge, whisk two spoons into cold water first, then cook on a low flame, stirring, until thick.'),
-    summary: 'Earthy and faintly malty. Finger millet flour for mudde, dosas, rotis and porridge.',
     taste: 'Earthy and faintly malty',
     tagline: 'Earthy, malty and deeply Indian.',
     intro: draft('Ragi, or finger millet, milled into flour. Earthy and faintly malty, it is the grain behind Karnataka’s ragi mudde and countless South Indian breakfasts.'),
@@ -356,9 +370,11 @@ export const products: Record<string, ProductContent> = {
     featured: true,
     images: ['test-ragi'],
   },
-  'Bajra Flour': {
+  'Bajra Flour (Pearl Millet)': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Rich in Iron', 'Freshly Milled', 'Gluten-Free', 'Whole Grain'],
+    summary: "Robust, nutty and deeply warming. A natural source of iron and magnesium—perfect for traditional rotlas, spiced theplas and hearty winter flatbreads.",
     experience: draft('Knead small batches with warm water just before cooking; bajra dough dries quickly. Pat each rotla between your palms or on a wet cloth, cook on a hot tawa, and finish over the flame until it puffs.'),
-    summary: 'Robust and nutty. Pearl millet flour for rotlas, theplas and winter flatbreads.',
     taste: 'Robust and nutty',
     tagline: 'The winter grain of the north-west.',
     intro: draft('Bajra, or pearl millet, milled into flour. Robust and nutty, it is the grain of the Rajasthani and Gujarati winter rotla, eaten warm with white butter and jaggery.'),
@@ -366,9 +382,11 @@ export const products: Record<string, ProductContent> = {
     serving: 'Pat rotlas by hand with warm water, cook on a hot tawa, and serve with garlic chutney and a spoon of white butter.',
     images: ['test-bajra'],
   },
-  'Jowar Flour': {
+  'White Jowar Flour (Sorghum)': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Mild & Light', 'Freshly Milled', 'Gluten-Free', 'Whole Grain'],
+    summary: "Mild, gently sweet and light. Freshly milled from whole white sorghum for soft, pliable rotis, crisp bhakris and wholesome everyday flatbreads.",
     experience: draft('Knead with hot water to a soft, smooth dough. Pat or roll the bhakris gently, cook on a hot tawa, brushing the top with a little water, and turn once to finish.'),
-    summary: 'Mild and gently sweet. Sorghum flour for soft bhakris, rotis and dosas.',
     taste: 'Mild and gently sweet',
     tagline: 'Mild, gentle and endlessly useful.',
     intro: draft('Jowar, or sorghum, milled into flour. Mild and gently sweet, it has been the everyday flatbread grain of the Deccan for generations.'),
@@ -376,9 +394,11 @@ export const products: Record<string, ProductContent> = {
     serving: 'Knead with hot water for soft bhakris, and serve with pitla, thecha or a simple dal.',
     images: ['test-jowar'],
   },
-  'Sattu (Roasted Gram Flour)': {
+  'Whole-Chilka Sattu (Roasted Gram Flour)': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['High Plant Protein', 'Slow-Roasted', 'Ready to Eat', 'High Fibre'],
+    summary: "Nutty, aromatic and packed with clean plant protein and fibre. Made from slow-roasted Bengal gram—ready to stir into refreshing summer sharbats, stuff into parathas or make classic litti.",
     experience: draft('Sattu is already roasted, so it needs no cooking for drinks: whisk it into water or buttermilk. For parathas and litti, mix it with chopped onion, garlic, green chilli, lemon, mustard oil and salt to make the filling.'),
-    summary: 'Toasty and versatile. Roasted gram flour for summer sharbat, litti and stuffed parathas.',
     taste: 'Toasty, like roasted chana',
     tagline: 'Bihar’s quiet pantry hero.',
     intro: draft('Sattu is roasted gram, milled into a fine, toasty flour. In Bihar and eastern Uttar Pradesh it has long been a summer drink, a stuffing and a meal in itself.'),
@@ -388,8 +408,10 @@ export const products: Record<string, ProductContent> = {
   },
 
   // ============================================================ NUTRI SAMPOORN · Dosa mixes
-  'Instant MultiMillet Dosa Mix': {
-    summary: 'Crisp, golden millet dosas without the overnight soak. An instant millet dosa mix: whisk with water and pour.',
+  'HP MultiMillet Instant Dosa Mix': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['8.5g Protein', 'Soya-Free', 'Gluten-Free', 'With Flaxseeds'],
+    summary: "Ancient millet dosas made with flaxseeds and nutrient-dense lentils. Light, crisp and rich in fibre, with omega-3s from the flaxseeds—ready in minutes with no overnight soak.",
     taste: 'Crisp and lightly earthy',
     tagline: 'Millet dosas, on a weekday.',
     intro: draft('A dosa mix built on millets, ready without the overnight soak and grind. Pour, spread and crisp: a millet breakfast in the time it takes to heat the tawa.'),
@@ -397,8 +419,10 @@ export const products: Record<string, ProductContent> = {
     serving: 'With coconut chutney and sambar, or a spoon of podi and a drizzle of ghee.',
     images: ['test-multimillet-dosa'],
   },
-  'Instant Pesarattu Dosa Mix': {
-    summary: 'Thin, crisp green gram dosas, the Andhra way. An instant pesarattu mix with no soaking or grinding.',
+  'HP Instant Pesarattu Dosa Mix': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['70% Green Moong', '8.5g Protein', 'Gluten-Free', 'Pre-Spiced'],
+    summary: "Blended with jowar, rice and traditional spices for authentic Andhra crispness and flavour. High in protein and fibre—zero soaking, grinding or extra seasoning required.",
     taste: 'Savoury, with the fresh green note of moong',
     tagline: 'Andhra’s green gram dosa, made easy.',
     intro: draft('Pesarattu is the green gram dosa of Andhra Pradesh: thin, crisp and savoury. This mix brings it to the weekday table without the soaking and grinding.'),
@@ -407,8 +431,10 @@ export const products: Record<string, ProductContent> = {
     featured: true,
     images: ['test-pesarattu'],
   },
-  'Instant Multigrain Dosa Mix': {
-    summary: 'Golden, crisp dosas with more grains in every one. An instant multigrain dosa mix for busy mornings.',
+  'HP Multigrain Instant Dosa Mix': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['8.4g Protein', 'High Fibre', 'Flaxseeds & Lentils', 'Just Add Water'],
+    summary: "Golden, crisp dosas made with flaxseeds and a thoughtfully chosen lentil blend. Wholesome grains with zero soaking—just whisk with water and pour.",
     taste: 'Crisp and wholesome, close to a classic dosa',
     tagline: 'A dosa with more grains to its name.',
     intro: draft('A multigrain take on the everyday dosa, ready to pour without the overnight soak. Golden, crisp and made for busy mornings.'),
@@ -418,8 +444,10 @@ export const products: Record<string, ProductContent> = {
   },
 
   // ============================================================ NUTRI SAMPOORN · Chutney powders
-  'Instant Peanut Putana Chutney': {
-    summary: 'Nutty, roasted and savoury. A peanut and roasted gram chutney powder for idli, dosa and hot rice.',
+  'Signature Instant Peanut Putana Chutney': {
+    // Client copy (2026-12-17), health-benefit claims softened until the client sends label or lab data.
+    highlights: ['Protein-Rich', 'Roasted & Spiced', 'No Added Preservatives', 'Ready in Seconds'],
+    summary: "A savoury blend of roasted peanuts, putana (roasted gram) and traditional Indian spices for a complete, authentic flavour. Just mix with water for a fresh accompaniment to dosas, idlis or hot rice.",
     taste: 'Nutty and roasted, with a gentle heat',
     tagline: 'The companion every dosa deserves.',
     intro: draft('A chutney powder of peanuts and putana, the roasted gram dal of South Indian kitchens. Keep it by the stove, and the simplest meal has a companion.'),

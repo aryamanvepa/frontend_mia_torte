@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/layout';
 import { HeroPhoto, Icon, Img, Reveal, ZoneDivider } from '../components/ui';
 import { brands, type BrandCode } from '../content/brands';
-import { bandFor } from '../content/images';
+import { bandFor, isLightBand } from '../content/images';
 import { bestsellerOrder, bestsellersPage, inSubcategory, shopAllPage, storeCategories, typeLabel, type StoreCategory, type Subcategory } from '../content/store';
 import type { CatalogueItem } from '../lib/api';
 import { trackViewItemList } from '../lib/analytics';
@@ -119,7 +119,7 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
     if (status === 'ready' && shown.length) trackViewItemList(head.title, shown);
   }, [status, head.title, shown.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Sub-sections (e.g. Nutri Sampoorn's atta blends, flours, dosa mixes), in the listed order, when no filter or sort is on.
+  // Sub-sections (e.g. NutriSampoorn's atta blends, flours, dosa mixes), in the listed order, when no filter or sort is on.
   const groups = useMemo(() => {
     if (!category?.sections || active || sort !== 'featured') return null;
     const used = new Set<string>();
@@ -201,7 +201,7 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
 
   return (
     <div className="shop">
-      <header className={`coll-head wrap ${head.image ? 'coll-head--media' : ''} ${mode === 'category' && category ? `coll-head--${category.slug}` : ''}`}
+      <header className={`coll-head wrap ${head.image ? 'coll-head--media' : ''} ${mode === 'category' && category ? `coll-head--${category.slug}` : ''} ${head.image && isLightBand((mode === 'category' && category?.band) || bandFor(head.image)) ? 'coll-head--light' : ''}`}
         style={head.image ? ({ '--band': (mode === 'category' && category?.band) || bandFor(head.image) } as CSSProperties) : undefined}>
         <div className="coll-head__text">
           <nav className="crumbs crumbs--inline" aria-label="Breadcrumb">
@@ -271,6 +271,7 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
               <section key={g.id} id={g.id} className="shop__group" aria-labelledby={`${g.id}-h`}>
                 <header className="shop__group-head">
                   <h2 id={`${g.id}-h`} className="display display--sm">{g.page && category ? <Link to={paths.subcategory(category, g)}>{g.title}</Link> : g.title}</h2>
+                  {'tagline' in g && g.tagline && <p className="shop__group-tagline">{g.tagline}</p>}
                   {g.text && <p>{g.text}</p>}
                   {g.page && category && <Link to={paths.subcategory(category, g)} className="arrow-link shop__group-more">See all {g.title} <Icon name="arrow" size={16} /></Link>}
                 </header>
@@ -364,6 +365,7 @@ export function SubcategoryPage({ category, sub }: { category: StoreCategory; su
               <span aria-current="page">{sub.title}</span>
             </nav>
             <h1 id="sub-h" className="display home-hero__title">{sub.title}</h1>
+            {sub.tagline && <p className="home-hero__tagline">{sub.tagline}</p>}
             <p className="home-hero__text">{sub.text}</p>
           </div>
         </div>
@@ -382,6 +384,14 @@ export function SubcategoryPage({ category, sub }: { category: StoreCategory; su
           <div className="soon"><p className="soon__text">{category.empty}</p><Link to={paths.category(category)} className="btn btn--line">See all {category.title}</Link></div>
         ))}
       </section>
+      {sub.closing && (
+        <section className="wrap sub-closing" aria-labelledby="sub-closing-h">
+          <Reveal className="sub-closing__inner">
+            <h2 id="sub-closing-h" className="display display--md">{sub.closing.title}</h2>
+            <p>{sub.closing.text}</p>
+          </Reveal>
+        </section>
+      )}
       <ZoneDivider />
       <section className="wrap section section--tight related-cats" aria-labelledby="sub-more-h">
         <h2 id="sub-more-h" className="display display--sm">More from {category.title}</h2>

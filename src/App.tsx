@@ -37,7 +37,7 @@ const OLD_COLLECTION: Record<string, string> = {
   'breakfast-dosa-mixes': 'everyday-nourishment', 'pantry-snacks': 'everyday-nourishment',
   gifting: 'gifting-discovery', seasonal: 'gifting-discovery',
 };
-/** Brand slugs that were renamed: old → new ("Nutri Sampoorn" 2026-11-14, "La Mia Torte" 2026-11-18). */
+/** Brand slugs that were renamed: old → new ("NutriSampoorn" 2026-11-14, "La Mia Torte" 2026-11-18). */
 const OLD_BRAND_SLUG: Record<string, string> = { 'nutri-sampoorna': 'nutri-sampoorn', 'mia-torte': 'la-mia-torte' };
 function OldBrandPath() {
   const { slug = '', '*': rest = '' } = useParams();

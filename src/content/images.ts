@@ -74,7 +74,7 @@ export const images: Record<string, ImageInfo> = {
   'mt-salted-nuts-2': { alt: 'Salted Nuts & Bean Crunch in a white bowl with almonds, cashews and seeds scattered on a wooden board', credit: null },
   // ---- Festive gift hampers and boxes (Torte Living's own photos, Diwali 2026). Not products: there are no hamper SKUs.
   'gift-hamper-1': { alt: 'A festive gift basket wrapped in gold tulle: jars of snacks with bamboo lids around a golden diya, beside lanterns and candles', credit: null },
-  'gift-hamper-2': { alt: 'A gift basket of snack jars and a Nutri Sampoorn pack, tied with gold ribbon, with a lantern and marigolds', credit: null },
+  'gift-hamper-2': { alt: 'A gift basket of snack jars and a NutriSampoorn pack, tied with gold ribbon, with a lantern and marigolds', credit: null },
   'gift-hamper-3': { alt: 'A large festive basket of jars, muesli packs and a decorated sweet box, wrapped in gold tulle', credit: null },
   'gift-hamper-4': { alt: 'A green gift box opened to show jars of snacks, painted diyas and packs of treats', credit: null },
   'gift-hamper-5': { alt: 'Peri Peri Veggie Crisps, jars of bean mix and millet crunch with a golden diya and a gold thank-you gift bag', credit: null },
@@ -118,4 +118,13 @@ export function bandFor(id: string | undefined, fallback = '#2b1a11'): string {
   const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h % 2) - 1)), m = l - c / 2;
   const [rr, gg, bb] = h < 0 ? [c, 0, x] : h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
   return '#' + [rr, gg, bb].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
+}
+
+/** True for a light band colour (relative luminance above 0.45), which takes dark text. */
+export function isLightBand(hex: string | undefined): boolean {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex ?? '');
+  if (!m) return false;
+  const lin = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const [r, g, b] = [0, 2, 4].map((i) => lin(parseInt(m[1].slice(i, i + 2), 16)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45;
 }

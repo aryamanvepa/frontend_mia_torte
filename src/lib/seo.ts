@@ -114,7 +114,7 @@ export const organisationLd = [
     logo: `${SITE_URL}/brand/la-mia-torte-logo-480.webp`,
     brand: [
       { '@type': 'Brand', name: 'La Mia Torte', logo: `${SITE_URL}/brand/la-mia-torte-logo-480.webp` },
-      { '@type': 'Brand', name: 'Nutri Sampoorn' },
+      { '@type': 'Brand', name: 'NutriSampoorn' },
     ],
   },
   {

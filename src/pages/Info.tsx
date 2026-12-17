@@ -111,7 +111,7 @@ function LegalDetails() {
 
 // ---------------------------------------------------------------- contact (one for the whole store)
 export function Contact() {
-  useSeo({ title: 'Contact · Torte Living', description: 'Questions about an order, a product, gifting or trade: contact Torte Living, makers of La Mia Torte and Nutri Sampoorn.' });
+  useSeo({ title: 'Contact · Torte Living', description: 'Questions about an order, a product, gifting or trade: contact Torte Living, makers of La Mia Torte and NutriSampoorn.' });
   const blocks = [
     ...miaTorte.contact.blocks.filter((b) => b.heading !== 'The kitchen'),
     ...nutriSampoorn.contact.blocks.filter((b) => b.heading !== 'Orders & deliveries'),
@@ -249,7 +249,7 @@ export function AccountHome() {
 export function Founder() {
   useSeo({
     title: `About the founder · ${founder.name} · Torte Living`,
-    description: snippet(`${founder.name} is the founder of Torte Living in Hyderabad, the maker of La Mia Torte cookies, snacks and mueslis and Nutri Sampoorn superseed attas, flours and instant dosa mixes.`),
+    description: snippet(`${founder.name} is the founder of Torte Living in Hyderabad, the maker of La Mia Torte cookies, snacks and mueslis and NutriSampoorn superseed attas, flours and instant dosa mixes.`),
     type: 'article',
     jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About Torte Living', path: '/about' }, { name: 'About the founder', path: '/about/founder' }]),
   });
@@ -275,7 +275,7 @@ export function Founder() {
           <p>
             {founder.name} founded Torte Living in Hyderabad and makes both of its brands.{' '}
             <Link to={paths.brand(miaTorte)}>La Mia Torte</Link> is the indulgent side: cookies, snacks and millets &amp; nuts mueslis.{' '}
-            <Link to={paths.brand(nutriSampoorn)}>Nutri Sampoorn</Link> is the everyday side: superseed atta blends, single grain flours, and instant dosa mixes and chutneys.
+            <Link to={paths.brand(nutriSampoorn)}>NutriSampoorn</Link> is the everyday side: superseed atta blends, single grain flours, and instant dosa mixes and chutneys.
           </p>
         </section>
         <section className="info__section">

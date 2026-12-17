@@ -1,5 +1,5 @@
 // =====================================================================
-// BRAND CONTENT — La Mia Torte and Nutri Sampoorn.
+// BRAND CONTENT — La Mia Torte and NutriSampoorn.
 //
 // Written to the "Website Language & Brand Positioning Brief". Each brand has
 // its own voice, sections and collections. Edit the words freely; see
@@ -63,8 +63,8 @@ export const miaTorte: Brand = {
       slug: 'cookies-biscuits',
       title: 'Cookies & Biscuits',
       categories: ['Cookies', 'Biscuits'],
-      image: 'chocolate-cocoa',
-      intro: 'From the classic chocolate chip to red velvet, Biscoff and a jowar-and-jeera biscuit for chai: distinctive cookies, made to be lingered over with coffee, with tea, or entirely on their own.',
+      image: 'mt-classic-choc-chip-1',
+      intro: 'From the classic chocolate chip to red velvet, Biscoff and a jowar-and-jeera biscuit for chai: distinctive eggless cookies, made to be lingered over with coffee, with tea, or entirely on their own.',
       comingSoon: 'New cookies and biscuits are being perfected in the kitchen. Each will appear here when it is ready, and not before.',
     },
     {
@@ -150,7 +150,7 @@ export const miaTorte: Brand = {
 export const nutriSampoorn: Brand = {
   code: 'NS',
   slug: 'nutri-sampoorn',
-  name: 'Nutri Sampoorn',
+  name: 'NutriSampoorn',
   theme: 'ns',
   descriptor: 'Contemporary pantry',
   tagline: 'Everyday nourishment, with a little more thought.',
@@ -197,9 +197,9 @@ export const nutriSampoorn: Brand = {
   story: {
     slug: 'philosophy',
     label: 'Our Philosophy',
-    eyebrow: 'Nutri Sampoorn',
+    eyebrow: 'NutriSampoorn',
     title: 'Good food begins with good ingredients.',
-    intro: 'Nutri Sampoorn is a food brand first. We believe taste, ingredient integrity and good nutrition belong together, and that everyday eating can be far more interesting than it often is.',
+    intro: 'NutriSampoorn is a food brand first. We believe taste, ingredient integrity and good nutrition belong together, and that everyday eating can be far more interesting than it often is.',
     image: 'ns-grain-texture',
     sections: [
       {
@@ -262,7 +262,7 @@ export const mtHome = {
 };
 
 export const nsHome = {
-  heroEyebrow: 'Nutri Sampoorn',
+  heroEyebrow: 'NutriSampoorn',
   heroTitle: 'A more interesting\nway to eat well.',
   heroText: 'India has one of the richest grain heritages in the world: millets, pulses, seeds and heirloom staples, each with its own flavour and its own place in the kitchen. We bring them together in thoughtfully developed recipes and simple formats for the way we cook today.',
   shelfEyebrow: 'The shelf',

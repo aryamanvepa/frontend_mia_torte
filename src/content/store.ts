@@ -1,7 +1,7 @@
 import type { Delivery } from '../lib/api';
 // =====================================================================
 // THE STORE — one food store, organised around how people buy
-// (Website Design Brief §3–5). La Mia Torte and Nutri Sampoorn appear as
+// (Website Design Brief §3–5). La Mia Torte and NutriSampoorn appear as
 // labels on products, never as separate shops.
 //
 // CATEGORIES map from the product "category" set in the ops app
@@ -38,7 +38,7 @@ export interface StoreCategory {
   sections?: Subcategory[];
   /** Photos shown on the page when it has no products yet (e.g. gifting). Never products, never prices. */
   gallery?: string[];
-  /** Page band colour, when it should not come from the photo (Nutri Sampoorn's palette). Light bands get dark text. */
+  /** Page band colour, when it should not come from the photo (NutriSampoorn's palette). Light bands get dark text. */
   band?: string;
 }
 
@@ -54,14 +54,18 @@ export interface Subcategory {
   description: string;
   products?: string[];
   categories?: string[];
+  /** A short line in serif italics under the section's name (e.g. Crunch Munch's Snacks). */
+  tagline?: string;
+  /** A closing block under the product grid on the section's own page. */
+  closing?: { title: string; text: string };
 }
 
 /**
- * Nutri Sampoorn taglines for the client to choose from (Everyday Nourishment hero uses the first).
- * Kept to what the client states (superseeds, 6 of 12 ingredients, mix with water): no health or
- * nutrient claims (FSSAI Advertising & Claims Regulations 2018).
+ * NutriSampoorn taglines (the collection hero uses the first). The first is the client's own (call, 2026-12-17);
+ * the rest were earlier options, kept to what the client states, with no health or nutrient claims.
  */
 export const nsTaglines = [
+  'Complete nutrition in every bite.',
   'Eat well, even on your busiest days.',
   'Just add water. Breakfast is ready.',
   'Everyday grains, made easy.',
@@ -75,16 +79,18 @@ export const storeCategories: StoreCategory[] = [
     title: 'Indulgence & Treats',
     craving: 'Treat Yourself',
     kind: 'sensory',
-    intro: 'Cookies, biscuits, brownies and desserts for the moments that call for something genuinely delicious.',
-    image: 'chocolate-cocoa',
+    intro: 'Eggless cookies and treats for the moments that call for something genuinely delicious.',
+    // Cookies instead of truffles, on a soft rose band that pops but stays gentle (client call, 2026-12-17).
+    image: 'mt-classic-choc-chip-1',
+    band: '#efc8c4',
     categories: ['Cookies', 'Biscuits', 'Brownies', 'Cakes', 'Desserts', 'Chocolate'],
     sections: [
       {
         id: 'cookies',
         title: 'Cookies',
-        text: 'Big, generous cookies from La Mia Torte: crisp at the edge, soft in the middle, finished by hand.',
+        text: 'Big, generous cookies from La Mia Torte, baked eggless: crisp at the edge, soft in the middle, finished by hand.',
         image: 'mt-pista-1',
-        description: 'La Mia Torte cookies: chocolate chip, red velvet, mocha, pistachio, carrot crème and more, baked in small batches. Cash on delivery.',
+        description: 'La Mia Torte eggless cookies: chocolate chip, red velvet, mocha, pistachio, carrot crème and more, baked in small batches. Cash on delivery.',
         categories: ['Cookies', 'Biscuits'],
       },
     ],
@@ -92,10 +98,11 @@ export const storeCategories: StoreCategory[] = [
   },
   {
     slug: 'better-snacking',
-    title: 'Better Snacking',
+    // Renamed Crunch Munch (client, 2026-12-17); the URL stays /better-snacking so links keep working.
+    title: 'Crunch Munch',
     craving: 'Snack Better',
     kind: 'sensory',
-    intro: 'Millet crunches, roasted mixes, nuts, chips and millets & nuts muesli with real flavour. Better snacking. Nothing missing on taste.',
+    intro: 'Wholesome crunch in every handful—with zero compromise on taste. Discover our roasted collection of ancient millets, super-seeds, nuts, crunchy beans, berries and crisp veggie chips, alongside artisanal mueslis crafted for clean, guilt-free snacking any time of day.',
     image: 'mt-masala-bean-1',
     // A light linen taken from the photo's own backdrop: bright and clean, never muddy (client note 11).
     band: '#e3cfbd',
@@ -104,9 +111,10 @@ export const storeCategories: StoreCategory[] = [
       {
         id: 'snacks',
         title: 'Snacks',
-        text: 'Millet crunches, bean mixes, trail mix and vegetable chips, with big, bold flavour.',
+        tagline: 'Protein-rich blends of millets, nuts and berries',
+        text: 'Roasted millet crunches, seed, nut and berry trail mixes, spiced bean blends and dehydrated exotic veggie chips—packed with bold Indian flavours and real nutrition.',
         image: 'mt-pudina-crunch-1',
-        description: 'Better snacks from La Mia Torte: pudina millet crunch, peri peri trail mix, masala bean mix, vegetable chips and salted nuts.',
+        description: 'Crunch Munch snacks from La Mia Torte: pudina millet crunch, peri peri trail mix, masala protein bean mix, veggie chips and salted nuts & bean crunch.',
         categories: ['Snacks', 'Savouries', 'Namkeen', 'Nuts & seeds', 'Nuts', 'Seeds'],
       },
       {
@@ -122,13 +130,13 @@ export const storeCategories: StoreCategory[] = [
   },
   {
     slug: 'everyday-nourishment',
-    title: 'Nutri Sampoorn',
+    title: 'NutriSampoorn',
     craving: 'Eat Well Every Day',
     kind: 'considered',
     eyebrow: 'Everyday Nourishment',
     band: '#77979c',
     tagline: nsTaglines[0],
-    intro: 'Superseed atta blends, single grain flours and instant dosa mixes from Nutri Sampoorn, for the meals you make every day.',
+    intro: 'Superseed atta blends, single grain flours and instant dosa mixes from NutriSampoorn, for the meals you make every day.',
     // The same photo with its backdrop re-coloured to the band's blue (scripts/tint-backdrop.mjs), so the two are one surface.
     image: 'ns-seeds-spoons-teal',
     categories: ['Atta & flours', 'Atta', 'Flours', 'Grain blends', 'Dosa & batter mixes', 'Dosa mixes', 'Breakfast mixes', 'Breakfast', 'Chutney powders', 'Podis', 'Pantry'],
@@ -138,24 +146,32 @@ export const storeCategories: StoreCategory[] = [
         title: 'Superseed Atta Blends',
         text: 'Of the 12 ingredients, 6 are superseeds, adding extra nutritional value to your daily roti.',
         image: 'ns-seeds-spoons-teal',
-        description: 'Nutri Sampoorn superseed atta blends, multigrain and gluten free: of the 12 ingredients, 6 are superseeds. For your daily roti.',
+        description: 'NutriSampoorn superseed atta blends, multigrain and gluten free: of the 12 ingredients, 6 are superseeds. For your daily roti.',
         products: ['Multigrain Superseed Atta (MGA)', 'Gluten Free Superseed Atta'],
       },
       {
         id: 'single-grain-flours',
         title: 'Single Grain Flours',
-        text: 'One grain in each pack: ragi, jowar, bajra, and sattu (roasted gram flour).',
+        text: 'Pure, single-origin flours freshly milled in small batches. Bring the authentic nutrition of ancient Indian grains and roasted gram back to your everyday kitchen—100% unblended, naturally gluten-free, and milled fresh so every roti, bhakri and porridge bursts with natural aroma and goodness.',
         image: 'ns-grain-texture',
-        description: 'Nutri Sampoorn single grain flours: ragi, jowar, bajra and sattu (roasted gram flour), one grain in each pack.',
-        products: ['Ragi Flour', 'Jowar Flour', 'Bajra Flour', 'Sattu (Roasted Gram Flour)'],
+        description: 'NutriSampoorn single grain flours: ragi, jowar, bajra and sattu (roasted gram flour), one grain in each pack.',
+        products: ['Ragi Flour (Finger Millet)', 'White Jowar Flour (Sorghum)', 'Bajra Flour (Pearl Millet)', 'Whole-Chilka Sattu (Roasted Gram Flour)'],
+        closing: {
+          title: 'Freshly Milled. Never Stockpiled.',
+          text: 'Unlike mass-produced flours that sit on shelves for months, our single-grain flours are freshly milled in small batches to lock in natural flavour, softness and nutrients. Mix them into your regular atta for a quick nutrition boost, or use them solo for pure, gluten-free cooking.',
+        },
       },
       {
         id: 'instant-dosa-mixes-chutneys',
         title: 'Instant Dosa Mixes & Chutneys',
-        text: 'Just mix with water and the batter is ready. A travel hack for eating well, for busy mums and fitness enthusiasts who want good food in no time.',
+        text: 'A wholesome South Indian meal ready in minutes. Simply whisk our freshly milled, high-protein dosa mixes and roasted instant chutneys with water—no soaking, grinding or tempering required. Built for busy mornings, fitness goals and effortless travel eating.',
         image: 'category-dosa',
-        description: 'Nutri Sampoorn instant dosa mixes (multigrain, multimillet, pesarattu) and peanut putana chutney. Just mix with water.',
-        products: ['Instant Multigrain Dosa Mix', 'Instant MultiMillet Dosa Mix', 'Instant Pesarattu Dosa Mix', 'Instant Peanut Putana Chutney'],
+        description: 'NutriSampoorn instant dosa mixes (multigrain, multimillet, pesarattu) and peanut putana chutney. Just mix with water.',
+        products: ['HP Multigrain Instant Dosa Mix', 'HP MultiMillet Instant Dosa Mix', 'HP Instant Pesarattu Dosa Mix', 'Signature Instant Peanut Putana Chutney'],
+        closing: {
+          title: 'Complete Your Plate in Seconds',
+          text: 'Pair any of our high-protein dosa mixes with the Signature Peanut Putana Chutney for a balanced, comforting South Indian meal—wherever you are. Whether it’s a rushed weekday breakfast, a post-workout refuel or a hotel room while travelling, clean nutrition is always just a splash of water away.',
+        },
       },
     ],
     empty: 'New pantry staples are on their way.',
@@ -167,6 +183,8 @@ export const storeCategories: StoreCategory[] = [
     kind: 'sensory',
     intro: 'Festive hampers and gift boxes of our treats, snacks and pantry favourites, wrapped in gold for the season.',
     image: 'gift-hamper-6',
+    // A bright marigold gold from the photo's lanterns and brass, instead of brown (client call, 2026-12-17).
+    band: '#f2d48f',
     categories: ['Gifting', 'Gift boxes', 'Hampers', 'Bundles', 'Trial packs', 'Seasonal'],
     gallery: ['gift-hamper-1', 'gift-hamper-4', 'gift-hamper-2', 'gift-hamper-5', 'gift-hamper-3', 'gift-hamper-6'],
     empty: 'Our festive hampers and gift boxes aren’t on the online shop yet. Here is a look at this season’s.',
@@ -180,11 +198,11 @@ export const storeCategories: StoreCategory[] = [
  */
 export const bestsellerOrder: string[] = [
   'Pudina Millet Crunch',
-  'Peri Peri Vegie Chips',
+  'Peri Peri Veggie Chips',
   'Masala Protein Bean Mix',
   'Nutty Mango Millets & Nuts Muesli',
   'Crunchy Strawberry Millets & Nuts Muesli',
-  'Instant Pesarattu Dosa Mix',
+  'HP Instant Pesarattu Dosa Mix',
   'Gluten Free Superseed Atta',
   'Classic Chocolate Chip',
   'Red Velvet Melt',
@@ -200,18 +218,20 @@ export const bestsellersPage = {
 
 export const shopAllPage = {
   title: 'Shop all',
-  intro: 'Everything in the store: treats, better snacks and everyday staples, from La Mia Torte and Nutri Sampoorn.',
+  intro: 'Everything in the store: treats, better snacks and everyday staples, from La Mia Torte and NutriSampoorn.',
 };
 
 // ---------------------------------------------------------------- home page (§5)
 export const storeHome = {
   heroTitle: 'Something delicious\nis waiting.',
-  heroText: 'Treats, Snacks and Everyday staples made with care in small batches.',
+  heroText: 'Eggless treats, crunchy snacks and everyday staples, made with care in small batches.',
+  /** The hero collage, left to right: treats, snacks, muesli, NutriSampoorn (images.ts ids). */
+  heroCollage: ['home-hero-cookies', 'mt-masala-bean-1', 'mt-mango-muesli-1', 'category-dosa'],
   cravingTitle: 'Shop by craving',
   bestsellersTitle: 'Bestsellers',
   /** The home page's lead category feature: taste leads, ingredients and nutrition reinforce. */
   snacking: {
-    eyebrow: 'Better Snacking',
+    eyebrow: 'Crunch Munch',
     title: 'Better snacking.\nNothing missing on taste.',
     text: 'Crunchy, bold and full of flavour, because a snack should be a pleasure first. Made with millets, nuts, beans and seeds, so the snack you reach for is one you can feel good about.',
     pillars: [
@@ -225,7 +245,7 @@ export const storeHome = {
   },
   treats: { eyebrow: 'Indulgence & Treats', title: 'Something to savour.', cta: 'Shop treats' },
   nourishment: {
-    eyebrow: 'Nutri Sampoorn · Everyday Nourishment',
+    eyebrow: 'NutriSampoorn · Everyday Nourishment',
     title: nsTaglines[0],
     text: 'Superseed atta blends, single grain flours, and instant dosa mixes that need only water. Staples for the meals you make every day.',
   },
@@ -260,7 +280,7 @@ export const pairings: Record<string, string[]> = {
   'chutney powders': ['dosa & batter mixes', 'atta & flours', 'snacks'],
 };
 
-/** The Nutri Sampoorn subcategories. */
+/** The NutriSampoorn subcategories. */
 export const nourishmentSections = storeCategories.find((c) => c.slug === 'everyday-nourishment')!.sections!;
 
 /** Does a catalogue product belong to this subcategory? */

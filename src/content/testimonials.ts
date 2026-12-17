@@ -61,6 +61,6 @@ export const sampleTestimonials: Testimonial[] = import.meta.env.VITE_PLAYGROUND
   ? [
       { quote: 'Sample review: the cookies arrived soft in the middle and crisp at the edge, exactly as described.', firstName: 'Sample', city: 'Hyderabad', product: 'Classic Chocolate Chip', source: 'WhatsApp', date: '2026-11-01', permission: true, sample: true },
       { quote: 'Sample review: the pudina millet crunch is now the evening snack in our house.', firstName: 'Sample', city: 'Bengaluru', product: 'Pudina Millet Crunch', source: 'Instagram', date: '2026-11-02', permission: true, sample: true },
-      { quote: 'Sample review: just add water and the pesarattu batter is ready. Perfect for busy mornings.', firstName: 'Sample', city: 'Pune', product: 'Instant Pesarattu Dosa Mix', source: 'WhatsApp', date: '2026-11-03', permission: true, sample: true },
+      { quote: 'Sample review: just add water and the pesarattu batter is ready. Perfect for busy mornings.', firstName: 'Sample', city: 'Pune', product: 'HP Instant Pesarattu Dosa Mix', source: 'WhatsApp', date: '2026-11-03', permission: true, sample: true },
     ]
   : [];
