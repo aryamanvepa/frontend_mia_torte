@@ -80,9 +80,9 @@ export const storeCategories: StoreCategory[] = [
     craving: 'Treat Yourself',
     kind: 'sensory',
     intro: 'Eggless cookies and treats for the moments that call for something genuinely delicious.',
-    // Cookies instead of truffles, on a soft rose band that pops but stays gentle (client call, 2026-12-17).
+    // Cookies instead of truffles, on a warm caramel brown the client chose (2026-12-17), shown whole, not cropped.
     image: 'mt-classic-choc-chip-1',
-    band: '#efc8c4',
+    band: '#c68e68',
     categories: ['Cookies', 'Biscuits', 'Brownies', 'Cakes', 'Desserts', 'Chocolate'],
     sections: [
       {
@@ -98,8 +98,9 @@ export const storeCategories: StoreCategory[] = [
   },
   {
     slug: 'better-snacking',
-    // Renamed Crunch Munch (client, 2026-12-17); the URL stays /better-snacking so links keep working.
-    title: 'Crunch Munch',
+    // Snacks is the collection; Crunch Munch is its sub-brand, the snack range below (client, 2026-12-17).
+    // The URL stays /better-snacking so links keep working.
+    title: 'Snacks',
     craving: 'Snack Better',
     kind: 'sensory',
     intro: 'Wholesome crunch in every handful—with zero compromise on taste. Discover our roasted collection of ancient millets, super-seeds, nuts, crunchy beans, berries and crisp veggie chips, alongside artisanal mueslis crafted for clean, guilt-free snacking any time of day.',
@@ -110,7 +111,7 @@ export const storeCategories: StoreCategory[] = [
     sections: [
       {
         id: 'snacks',
-        title: 'Snacks',
+        title: 'Crunch Munch',
         tagline: 'Protein-rich blends of millets, nuts and berries',
         text: 'Roasted millet crunches, seed, nut and berry trail mixes, spiced bean blends and dehydrated exotic veggie chips—packed with bold Indian flavours and real nutrition.',
         image: 'mt-pudina-crunch-1',
@@ -183,8 +184,8 @@ export const storeCategories: StoreCategory[] = [
     kind: 'sensory',
     intro: 'Festive hampers and gift boxes of our treats, snacks and pantry favourites, wrapped in gold for the season.',
     image: 'gift-hamper-6',
-    // A bright marigold gold from the photo's lanterns and brass, instead of brown (client call, 2026-12-17).
-    band: '#f2d48f',
+    // A deeper, antique gold from the photo's lanterns and brass, instead of brown (client, 2026-12-17).
+    band: '#c8a24e',
     categories: ['Gifting', 'Gift boxes', 'Hampers', 'Bundles', 'Trial packs', 'Seasonal'],
     gallery: ['gift-hamper-1', 'gift-hamper-4', 'gift-hamper-2', 'gift-hamper-5', 'gift-hamper-3', 'gift-hamper-6'],
     empty: 'Our festive hampers and gift boxes aren’t on the online shop yet. Here is a look at this season’s.',
@@ -225,13 +226,13 @@ export const shopAllPage = {
 export const storeHome = {
   heroTitle: 'Something delicious\nis waiting.',
   heroText: 'Eggless treats, crunchy snacks and everyday staples, made with care in small batches.',
-  /** The hero collage, left to right: treats, snacks, muesli, NutriSampoorn (images.ts ids). */
-  heroCollage: ['home-hero-cookies', 'mt-masala-bean-1', 'mt-mango-muesli-1', 'category-dosa'],
+  /** The hero slideshow, in order: it opens on the cookies, then fades through the range and repeats (images.ts ids). */
+  heroSlides: ['home-hero-cookies', 'mt-masala-bean-1', 'mt-mango-muesli-1', 'category-dosa'],
   cravingTitle: 'Shop by craving',
   bestsellersTitle: 'Bestsellers',
   /** The home page's lead category feature: taste leads, ingredients and nutrition reinforce. */
   snacking: {
-    eyebrow: 'Crunch Munch',
+    eyebrow: 'Snacks · Crunch Munch',
     title: 'Better snacking.\nNothing missing on taste.',
     text: 'Crunchy, bold and full of flavour, because a snack should be a pleasure first. Made with millets, nuts, beans and seeds, so the snack you reach for is one you can feel good about.',
     pillars: [

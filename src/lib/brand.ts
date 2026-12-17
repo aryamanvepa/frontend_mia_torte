@@ -1,3 +1,4 @@
+import { HIDE_TEST_DATA } from '../content/test-labels';
 import { useLocation } from 'react-router-dom';
 import { brandList, brands, type Brand, type BrandCode } from '../content/brands';
 import { bestsellerOrder, storeCategories, type BuyingKind, type StoreCategory } from '../content/store';
@@ -88,7 +89,9 @@ export function itemContent(item: Pick<CatalogueItem, 'product' | 'category'> & 
   const fact = (v: string | null | undefined) => (v && v.trim() ? (d.confirmed ? v.trim() : draft(v.trim())) : undefined);
   const out = { ...c };
   out.intro = fact(d.description) ?? c.intro;
-  out.ingredientsList = fact(d.ingredients) ?? c.ingredientsList;
+  // Ingredient lists from the ops app show on the live site only once confirmed against the pack label
+  // (user, 2026-12-17: the client's cookie lists are not for the website yet).
+  out.ingredientsList = (d.confirmed || !HIDE_TEST_DATA ? fact(d.ingredients) : undefined) ?? c.ingredientsList;
   out.allergens = fact(d.allergens) ?? c.allergens;
   out.storage = fact(d.storage) ?? c.storage;
   if (d.shelf_life_days != null && d.shelf_life_days > 0) out.shelfLife = fact(shelfLifeText(d.shelf_life_days));

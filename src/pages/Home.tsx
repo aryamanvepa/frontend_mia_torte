@@ -33,11 +33,11 @@ export function StoreHome() {
 
   return (
     <>
-      {/* 1 · Hero: a collage of the whole range at a glance (client call, 2026-12-17), with floating ivory type */}
+      {/* 1 · Hero: opens on the cookies, then fades through the range and repeats (client, 2026-12-17) */}
       <section className="home-hero home-hero--main" aria-labelledby="home-hero-h" style={{ '--band': bandFor('home-hero-cookies') } as CSSProperties}>
-        <div className="hero-photo home-hero__img home-collage">
-          {storeHome.heroCollage.map((id, n) => (
-            <Img key={id} id={id} eager={n < 2} sizes="(min-width: 900px) 25vw, 50vw" className="home-collage__img" />
+        <div className="hero-photo home-hero__img home-slides">
+          {storeHome.heroSlides.map((id, n) => (
+            <Img key={id} id={id} eager={n === 0} sizes="100vw" className="home-slides__img" />
           ))}
         </div>
         <div className="wrap home-hero__inner">

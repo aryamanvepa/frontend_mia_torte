@@ -2040,7 +2040,7 @@ html { overflow-x: clip; }
   background: #77979c url('./assets/textures/ns-teal-wall.webp') repeat; background-size: 100vw; background-position: center top;
 }
 @media (min-width: 900px) {
-  .coll-head--everyday-nourishment.coll-head--media::before { background-size: calc(clamp(420px, 60svh, 600px) * .8); }
+  .coll-head--everyday-nourishment.coll-head--media::before { background-size: calc(var(--sub-hero-h) * .8); }
 }
 .home-hero--everyday-nourishment .hero-photo { background: #77979c url('./assets/textures/ns-teal-wall.webp') repeat; background-size: 100vw; }
 @media (min-width: 900px) { .home-hero--everyday-nourishment .hero-photo { background-size: var(--hero-h); } }
@@ -2232,10 +2232,40 @@ html { overflow-x: clip; }
 .coll-head--light.coll-head--media .coll-head__jump a:hover { background: #2b1a11; color: #fbf7f1; border-color: #2b1a11; }
 .coll-head--light.coll-head--media :focus-visible { outline-color: #2b1a11; }
 
-/* ================================================================ 2026-12-17: home hero collage — the whole range at a glance */
-.home-collage { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 3px; background: #261409; }
-.home-collage .img { height: 100%; min-height: 0; }
-.home-collage .img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+/* ================================================================ 2026-12-17 b: home hero slideshow
+   The cookies first, then each photo fades in over it for about 4.5 s, and the loop repeats (18 s for four photos).
+   The cookie photo is always underneath, so there is never a gap; with reduced motion only the cookies show. */
+.home-slides { position: relative; }
+.home-slides__img { position: absolute; inset: 0; height: 100%; }
+.home-slides__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.home-slides__img:not(:first-child) { opacity: 0; animation: home-slide 18s ease-in-out infinite both; }
+.home-slides__img:nth-child(2) { animation-delay: 4.5s; }
+.home-slides__img:nth-child(3) { animation-delay: 9s; }
+.home-slides__img:nth-child(4) { animation-delay: 13.5s; }
+@keyframes home-slide { 0% { opacity: 0; } 5% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .home-slides__img:not(:first-child) { display: none; } }
+
+/* Indulgence & Treats: the cookie photo shown whole (not zoomed in), joined to the caramel band by a soft edge */
+.coll-head--indulgence-treats { --ph-ar: 1086 / 1448; }
 @media (min-width: 900px) {
-  .home-collage { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; }
+  .coll-head--indulgence-treats .coll-head__media { display: flex; justify-content: flex-end; -webkit-mask-image: none; mask-image: none; height: clamp(420px, 60svh, 600px); }
+  .coll-head--indulgence-treats .coll-head__media .img { width: auto; height: 100%; aspect-ratio: var(--ph-ar); background-size: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 6%, rgba(0,0,0,.4) 13%, rgba(0,0,0,.75) 21%, #000 30%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 6%, rgba(0,0,0,.4) 13%, rgba(0,0,0,.75) 21%, #000 30%); }
+  .coll-head--indulgence-treats .coll-head__media img { object-fit: cover; object-position: 50% 50%; }
+}
+@media (max-width: 899px) {
+  .coll-head--indulgence-treats .coll-head__media { aspect-ratio: var(--ph-ar);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 5%, #000 12%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 5%, #000 12%); }
+  .coll-head--indulgence-treats .coll-head__media img { object-fit: cover; object-position: 50% 50%; }
+}
+
+/* ================================================================ 2026-12-17 c: bigger heroes on every collection and sub-page
+   The hero picture takes about 65% of the screen's height on wide screens (client request). Photos shown whole grow
+   wider with it; the others fill the taller band. */
+:root { --sub-hero-h: clamp(440px, 65svh, 780px); }
+@media (min-width: 900px) {
+  .coll-head.coll-head--media .coll-head__media { height: var(--sub-hero-h); }
+  .home-hero.home-hero--sub { --hero-h: var(--sub-hero-h); }
 }
