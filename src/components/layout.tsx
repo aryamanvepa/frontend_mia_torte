@@ -90,9 +90,9 @@ export function SocialLinks({ labels = false, className = '' }: { labels?: boole
 }
 
 /**
- * The header's two logos swap places on the NutriSampoorn pages (/nutrisampoorn…): NutriSampoorn glides from
- * beside the menu to the centre and grows a little, while La Mia Torte fades out of the centre and back in on the
- * left; going back reverses it. FLIP: each logo's last position (relative to the header bar) is kept, and after the
+ * The header's two logos swap places on the NutriSampoorn pages (/nutrisampoorn…). Whichever logo is heading for
+ * the centre glides there and grows a little (NutriSampoorn going in, La Mia Torte coming back), while the other
+ * fades out where it was and fades back in on the left. FLIP: each logo's last position (relative to the header bar) is kept, and after the
  * swap each logo animates from there to where it now sits. With reduced motion they simply swap.
  */
 function useLogoSwap(nsMode: boolean) {
@@ -120,17 +120,18 @@ function useLogoSwap(nsMode: boolean) {
         if (!to) return;
         if (!from) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' }); return; }
         const inv = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`;
-        if (key === 'ns') {
-          // NutriSampoorn travels to its new place, growing (or shrinking) as it goes.
-          el.animate([{ transform: inv }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22, .61, .36, 1)' });
+        // The logo heading for the centre (NutriSampoorn going in, La Mia Torte coming back) glides there and grows;
+        // the other fades out where it was and fades back in, gently, in its new place on the left.
+        const glides = key === (nsMode ? 'ns' : 'mt');
+        if (glides) {
+          el.animate([{ transform: inv }, { transform: 'none' }], { duration: 950, easing: 'cubic-bezier(.65, 0, .35, 1)' });
         } else {
-          // La Mia Torte fades out where it was, then fades in where it now sits.
           el.animate([
-            { transform: inv, opacity: 1, offset: 0 },
-            { transform: inv, opacity: 0, offset: 0.42 },
-            { transform: 'none', opacity: 0, offset: 0.5 },
+            { transform: inv, opacity: 1, offset: 0, easing: 'cubic-bezier(.4, 0, 1, 1)' },
+            { transform: inv, opacity: 0, offset: 0.38 },
+            { transform: 'scale(.92)', opacity: 0, offset: 0.52, easing: 'cubic-bezier(0, 0, .2, 1)' },
             { transform: 'none', opacity: 1, offset: 1 },
-          ], { duration: 760, easing: 'ease-in-out' });
+          ], { duration: 950 });
         }
       });
     }
