@@ -33,14 +33,16 @@ function RouteEffects() {
 const OLD_COLLECTION: Record<string, string> = {
   'cookies-biscuits': 'indulgence-treats', 'brownies-cakes': 'indulgence-treats',
   'savoury-snacks': 'better-snacking', 'muesli-nuts-seeds': 'better-snacking',
-  muesli: 'everyday-nourishment', 'atta-grain-blends': 'everyday-nourishment',
-  'breakfast-dosa-mixes': 'everyday-nourishment', 'pantry-snacks': 'everyday-nourishment',
+  muesli: 'nutrisampoorn', 'atta-grain-blends': 'nutrisampoorn',
+  'breakfast-dosa-mixes': 'nutrisampoorn', 'pantry-snacks': 'nutrisampoorn',
   gifting: 'gifting-discovery', seasonal: 'gifting-discovery',
 };
 /** Brand slugs that were renamed: old → new ("NutriSampoorn" 2026-11-14, "La Mia Torte" 2026-11-18). */
 const OLD_BRAND_SLUG: Record<string, string> = { 'nutri-sampoorna': 'nutri-sampoorn', 'mia-torte': 'la-mia-torte' };
 function OldBrandPath() {
   const { slug = '', '*': rest = '' } = useParams();
+  // The NutriSampoorn collection moved from /everyday-nourishment to /nutrisampoorn (2026-12-21), sub-pages too.
+  if (slug === 'everyday-nourishment') return <Navigate to={`/nutrisampoorn${rest ? `/${rest}` : ''}`} replace />;
   if (OLD_BRAND_SLUG[slug]) return <Navigate to={`/${OLD_BRAND_SLUG[slug]}${rest ? `/${rest}` : ''}`} replace />;
   const brand = brandList.find((b) => b.slug === slug);
   const [first, second] = rest.split('/');

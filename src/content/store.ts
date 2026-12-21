@@ -130,7 +130,8 @@ export const storeCategories: StoreCategory[] = [
     empty: 'New snacks are on their way.',
   },
   {
-    slug: 'everyday-nourishment',
+    // /nutrisampoorn since 2026-12-21; the old /everyday-nourishment redirects here (public/_redirects, App.tsx).
+    slug: 'nutrisampoorn',
     title: 'NutriSampoorn',
     craving: 'Eat Well Every Day',
     kind: 'considered',
@@ -282,7 +283,7 @@ export const pairings: Record<string, string[]> = {
 };
 
 /** The NutriSampoorn subcategories. */
-export const nourishmentSections = storeCategories.find((c) => c.slug === 'everyday-nourishment')!.sections!;
+export const nourishmentSections = storeCategories.find((c) => c.slug === 'nutrisampoorn')!.sections!;
 
 /** Does a catalogue product belong to this subcategory? */
 export const inSubcategory = (item: { product: string; category?: string | null }, sub: Subcategory) =>

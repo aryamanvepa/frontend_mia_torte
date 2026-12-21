@@ -2,3 +2,7 @@
 # Returns & refunds now live on the Shipping & returns page.
 /refunds    /shipping/  301
 /refunds/   /shipping/  301
+# The NutriSampoorn collection moved from /everyday-nourishment to /nutrisampoorn (2026-12-21).
+/everyday-nourishment     /nutrisampoorn/   301
+/everyday-nourishment/    /nutrisampoorn/   301
+/everyday-nourishment/*   /nutrisampoorn/:splat   301

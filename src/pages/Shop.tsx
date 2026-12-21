@@ -336,7 +336,7 @@ function subcategoryItems<T extends CatalogueItem>(cards: T[], sub: Subcategory)
 }
 
 /**
- * A subcategory's own page (e.g. /everyday-nourishment/single-grain-flours): a full-width hero photo with
+ * A subcategory's own page (e.g. /nutrisampoorn/single-grain-flours): a full-width hero photo with
  * the heading in a frosted box (as on the home page), a breadcrumb, then its products.
  */
 export function SubcategoryPage({ category, sub }: { category: StoreCategory; sub: Subcategory }) {

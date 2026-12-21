@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { brandList, miaTorte, nutriSampoorn } from '../content/brands';
@@ -89,6 +89,63 @@ export function SocialLinks({ labels = false, className = '' }: { labels?: boole
   );
 }
 
+/**
+ * The header's two logos swap places on the NutriSampoorn pages (/nutrisampoorn…): NutriSampoorn glides from
+ * beside the menu to the centre and grows a little, while La Mia Torte fades out of the centre and back in on the
+ * left; going back reverses it. FLIP: each logo's last position (relative to the header bar) is kept, and after the
+ * swap each logo animates from there to where it now sits. With reduced motion they simply swap.
+ */
+function useLogoSwap(nsMode: boolean) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const last = useRef<Record<string, DOMRect>>({});
+  const prev = useRef(nsMode);
+  const measure = () => {
+    const out: Record<string, DOMRect> = {};
+    const bar = barRef.current;
+    if (!bar) return out;
+    const b = bar.getBoundingClientRect();
+    bar.querySelectorAll<HTMLElement>('[data-logo]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) out[el.dataset.logo!] = new DOMRect(r.left - b.left, r.top - b.top, r.width, r.height);
+    });
+    return out;
+  };
+  useLayoutEffect(() => {
+    const now = measure();
+    const bar = barRef.current;
+    if (bar && prev.current !== nsMode && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bar.querySelectorAll<HTMLElement>('[data-logo]').forEach((el) => {
+        const key = el.dataset.logo!;
+        const from = last.current[key], to = now[key];
+        if (!to) return;
+        if (!from) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' }); return; }
+        const inv = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`;
+        if (key === 'ns') {
+          // NutriSampoorn travels to its new place, growing (or shrinking) as it goes.
+          el.animate([{ transform: inv }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22, .61, .36, 1)' });
+        } else {
+          // La Mia Torte fades out where it was, then fades in where it now sits.
+          el.animate([
+            { transform: inv, opacity: 1, offset: 0 },
+            { transform: inv, opacity: 0, offset: 0.42 },
+            { transform: 'none', opacity: 0, offset: 0.5 },
+            { transform: 'none', opacity: 1, offset: 1 },
+          ], { duration: 760, easing: 'ease-in-out' });
+        }
+      });
+    }
+    prev.current = nsMode;
+    last.current = now;
+  }, [nsMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Keep the last positions fresh when the window changes size.
+  useEffect(() => {
+    const keep = () => { last.current = measure(); };
+    window.addEventListener('resize', keep);
+    return () => window.removeEventListener('resize', keep);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return barRef;
+}
+
 export function Header() {
   const { count, openDrawer, bump } = useCart();
   const { shipping } = useCatalogue();
@@ -101,7 +158,9 @@ export function Header() {
   const searchBtn = useRef<HTMLButtonElement>(null);
   const shopBtn = useRef<HTMLButtonElement>(null);
   const shopTimer = useRef<number>();
-  const nsCat = storeCategories.find((c) => c.slug === 'everyday-nourishment')!;
+  const nsCat = storeCategories.find((c) => c.slug === 'nutrisampoorn')!;
+  const nsMode = pathname === paths.category(nsCat) || pathname.startsWith(`${paths.category(nsCat)}/`);
+  const barRef = useLogoSwap(nsMode);
   const closeSearch = (refocus = false) => { setSearchOpen(false); if (refocus) searchBtn.current?.focus(); };
   // Shop menu: opens on hover (with a short grace period so the pointer can travel into it) or click.
   const hoverShop = (open: boolean) => {
@@ -172,7 +231,7 @@ export function Header() {
         </div>
       </div>
       <header className="header" ref={headerRef}>
-        <div className="header__bar wrap">
+        <div className={`header__bar wrap ${nsMode ? 'header__bar--ns' : ''}`} ref={barRef}>
           <div className="header__left">
             <button className="header__menu-btn icon-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu"
               aria-label={menu ? 'Close menu' : 'Open menu'}>
@@ -187,11 +246,15 @@ export function Header() {
                   Shop <Icon name="chevron" size={14} />
                 </button>
               </span>
-              <Link to={paths.category(nsCat)} className="primary-nav__ns"><NsLogo height={46} /></Link>
+              {nsMode
+                ? <Link to="/" className="primary-nav__ns" aria-label={`${miaTorte.name} · ${site.name}, home`}><span className="logo-slot" data-logo="mt"><BrandLogo brand={miaTorte} width={56} eager className="header__logo-side" /></span></Link>
+                : <Link to={paths.category(nsCat)} className="primary-nav__ns"><span className="logo-slot" data-logo="ns"><NsLogo height={46} /></span></Link>}
             </nav>
           </div>
           {/* The emblem alone, centred, as luxury houses do: no wordmark beside it. */}
-          <Link to="/" className="header__mark" aria-label={`${miaTorte.name} · ${site.name}, home`}><BrandLogo brand={miaTorte} width={104} eager className="header__logo" /></Link>
+          {nsMode
+            ? <Link to={paths.category(nsCat)} className="header__mark header__mark--ns" aria-label="NutriSampoorn"><span className="logo-slot" data-logo="ns"><NsLogo height={60} className="header__ns-logo" /></span></Link>
+            : <Link to="/" className="header__mark" aria-label={`${miaTorte.name} · ${site.name}, home`}><span className="logo-slot" data-logo="mt"><BrandLogo brand={miaTorte} width={104} eager className="header__logo" /></span></Link>}
           {/* Top right, evenly spaced line icons: search, account, bag. */}
           <div className="header__right header__icons">
             <button ref={searchBtn} type="button" className={`icon-btn header__icon ${searchOpen ? 'is-active' : ''}`} onClick={() => setSearchOpen((o) => !o)}
