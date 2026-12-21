@@ -218,7 +218,7 @@ export const products: Record<string, ProductContent> = {
     tagline: 'Cookies and cream, baked into a cookie.',
     intro: draft('Everything people love about cookies and cream, folded into a soft, golden cookie: dark biscuit crunch, pockets of white chocolate and a buttery, chewy middle.'),
     serving: 'With a cold glass of milk. Dunking is encouraged.',
-    images: ['mt-oreo-cream-1'],
+    images: ['mt-oreo-cream-2', 'mt-oreo-cream-1'],
   },
   'Assorted Cookie Gift Box': {
     experience: draft('A box of our favourite cookies, packed for giving: Red Velvet Melt, Classic Chocolate Chip and Triple Choco Bliss, all eggless.'),

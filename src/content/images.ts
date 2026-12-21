@@ -82,6 +82,7 @@ export const images: Record<string, ImageInfo> = {
   'mt-cookie-box-1': { alt: 'La Mia Torte cookies in gift boxes and a Diwali gift pack of assorted cookies', credit: null },
   'home-hero-cookies': { alt: 'Freshly baked golden chocolate-chip cookies stacked warm', credit: null },
   'mt-oreo-cream-1': { alt: 'A cookies-and-cream cookie with chocolate sandwich-biscuit pieces and white chocolate chunks', credit: null },
+  'mt-oreo-cream-2': { alt: 'A cookies-and-cream cookie topped with chocolate sandwich biscuit halves and white chocolate chunks, on grey stone', credit: null },
   'ns-grain-texture': { alt: 'A close view of mixed whole grains, seeds and husks', credit: unsplash('Tahamie Farooqui', 'tami171091', 'GN3rHKNSMmc') },
 };
 

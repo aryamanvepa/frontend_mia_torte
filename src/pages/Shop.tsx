@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ProductCard } from '../components/layout';
+import { NsLogo, ProductCard } from '../components/layout';
 import { HeroPhoto, Icon, Img, Reveal, ZoneDivider } from '../components/ui';
 import { brands, type BrandCode } from '../content/brands';
 import { bandFor, isLightBand } from '../content/images';
@@ -199,6 +199,7 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
     </label>
   );
 
+  const nsLogoTitle = mode === 'category' && category?.slug === 'nutrisampoorn';
   return (
     <div className="shop">
       <header className={`coll-head wrap ${head.image ? 'coll-head--media' : ''} ${mode === 'category' && category ? `coll-head--${category.slug}` : ''} ${head.image && isLightBand((mode === 'category' && category?.band) || bandFor(head.image)) ? 'coll-head--light' : ''}`}
@@ -209,8 +210,12 @@ export default function Listing({ mode, category }: { mode: Mode; category?: Sto
             {mode !== 'all' && <><span aria-hidden="true">/</span><Link to={paths.shop()}>Shop all</Link></>}
           </nav>
           {mode === 'category' && category?.eyebrow && <p className="eyebrow">{category.eyebrow}</p>}
-          <h1 className="display display--lg">{head.title}</h1>
-          {mode === 'category' && category?.tagline && <p className="coll-head__tagline">{category.tagline}</p>}
+          {/* NutriSampoorn shows its logo as the heading (white-text version for the teal band); the logo carries its own
+              tagline, so the separate tagline line is left out there (client, 2026-12-21). */}
+          {nsLogoTitle
+            ? <h1 className="coll-head__logo-title"><NsLogo onDark height={110} className="coll-head__logo" /></h1>
+            : <h1 className="display display--lg">{head.title}</h1>}
+          {mode === 'category' && category?.tagline && !nsLogoTitle && <p className="coll-head__tagline">{category.tagline}</p>}
           <p className="lede">{head.intro}</p>
           {groups && groups.some((g) => g.page) && (
             <nav className="coll-head__jump" aria-label="In this collection">
